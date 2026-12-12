@@ -1,0 +1,3144 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DearC Candle — Nến Thơm Thủ Công &amp; Quà Tặng</title>
+
+    <!-- Google Fonts: Cormorant Garamond (nhãn nến & logo DearC), Noto Serif & Be Vietnam Pro (chuẩn dấu tiếng Việt) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            navy: {
+                                DEFAULT: '#1a244F',
+                                dark: '#121938',
+                                light: '#243168',
+                                tint: '#F3F5FA'
+                            },
+                            gold: {
+                                DEFAULT: '#D4AF37',
+                                light: '#E5C56B',
+                                dark: '#B59224',
+                                champagne: '#DFC487'
+                            },
+                            cream: '#FAF8F5'
+                        },
+                        fontFamily: {
+                            serif: ['"Noto Serif"', '"Be Vietnam Pro"', 'serif'],
+                            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif']
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        /* ==================== BASE & TYPOGRAPHY ==================== */
+        body {
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            background-color: #FFFFFF;
+            color: #1a244F;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Noto Serif', 'Be Vietnam Pro', serif !important;
+        }
+
+        /* ==================== CANDLE VESSEL & STAGE ANIMATIONS ==================== */
+        @keyframes vesselFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .candle-float-idle {
+            animation: vesselFloat 4.2s ease-in-out infinite;
+        }
+
+        @keyframes jarSlideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(48px) rotate(4deg) scale(0.92);
+            }
+            65% {
+                opacity: 1;
+                transform: translateX(-5px) rotate(-1deg) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes jarSlideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-48px) rotate(-4deg) scale(0.92);
+            }
+            65% {
+                opacity: 1;
+                transform: translateX(5px) rotate(1deg) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes jarPopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-jar-right {
+            animation: jarSlideInRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-jar-left {
+            animation: jarSlideInLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-jar-pop {
+            animation: jarPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Lid open & close animations */
+        @keyframes lidOpenAnim {
+            0% {
+                transform: translate(0px, 0px) rotate(0deg);
+                opacity: 1;
+            }
+            35% {
+                transform: translate(4px, -22px) rotate(5deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(34px, -62px) rotate(18deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes lidCloseAnim {
+            0% {
+                transform: translate(28px, -54px) rotate(15deg);
+                opacity: 0;
+            }
+            60% {
+                transform: translate(3px, -10px) rotate(2deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(0px, 0px) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .animate-lid-open {
+            transform-box: fill-box;
+            transform-origin: center center;
+            animation: lidOpenAnim 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-lid-close {
+            transform-box: fill-box;
+            transform-origin: center center;
+            animation: lidCloseAnim 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Ignition spark flash right at the wick tip */
+        @keyframes igniteSparkAnim {
+            0% {
+                transform: scale(0.15);
+                opacity: 0;
+            }
+            25% {
+                transform: scale(1.45);
+                opacity: 1;
+            }
+            65% {
+                transform: scale(1.85);
+                opacity: 0.55;
+            }
+            100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        .animate-ignite-spark {
+            transform-box: fill-box;
+            transform-origin: center center;
+            animation: igniteSparkAnim 0.45s 0.2s ease-out both;
+        }
+
+        /* Flame flare-up on ignition, anchored strictly to wick tip */
+        @keyframes flameIgniteFlare {
+            0% {
+                transform: scale(0.05, 0.05);
+                opacity: 0;
+            }
+            42% {
+                transform: scale(1.22, 1.48);
+                opacity: 1;
+            }
+            72% {
+                transform: scale(0.94, 0.96);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1, 1);
+                opacity: 1;
+            }
+        }
+
+        /* Natural candle flicker anchored at wick tip */
+        @keyframes flameFlicker {
+            0%, 100% {
+                transform: rotate(-1.5deg) scale(1, 1);
+            }
+            25% {
+                transform: rotate(2.2deg) scale(0.97, 1.05);
+            }
+            50% {
+                transform: rotate(-1.8deg) scale(1.03, 0.96);
+            }
+            75% {
+                transform: rotate(1.4deg) scale(0.98, 1.03);
+            }
+        }
+
+        .flame-ignite-wrap {
+            transform-box: fill-box;
+            transform-origin: 50% 98%;
+            animation: flameIgniteFlare 0.52s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .flame-flicker-body {
+            transform-box: fill-box;
+            transform-origin: 50% 98%;
+            animation: flameFlicker 1.9s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.72; transform: scale(1); }
+            50% { opacity: 0.95; transform: scale(1.06); }
+        }
+
+        .animate-glow-pulse {
+            transform-box: fill-box;
+            transform-origin: center center;
+            animation: glowPulse 2.6s ease-in-out infinite;
+        }
+
+        @keyframes smokeWispAnim {
+            0% {
+                transform: translateY(4px) scale(0.6);
+                opacity: 0;
+            }
+            20% {
+                transform: translateY(-6px) scale(1);
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-48px) translateX(8px) scale(1.55);
+                opacity: 0;
+            }
+        }
+
+        .animate-smoke-wisp {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: smokeWispAnim 1.15s ease-out forwards;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3F5FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a244F;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-white text-navy antialiased selection:bg-gold/30 selection:text-navy">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-gold/25 shadow-md">
+        <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Authentic DearC Monogram Logo + Gold Text -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#17214C] border border-[#DFC487]/60 flex items-center justify-center shadow-inner group-hover:border-[#DFC487] transition-colors">
+                        <svg viewBox="0 0 60 104" class="w-6 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path fill="#DFC487" d="M4,24 C4,7 15,2 30,2 C45,2 56,7 56,24 L56,80 C56,97 45,102 30,102 C15,102 4,97 4,80 L4,59.5 C4,55 7.5,53.8 11.5,54.2 C16.2,54.7 20.2,61 24.8,68.2 C28.5,74 33,74.8 36.2,70.8 C37.6,69 38.2,66.6 38.3,63.5 L39.6,63.5 C39.8,70.5 36.8,78.5 31.2,79.5 C25.2,80.6 21.2,74.2 17.2,67.5 C14.5,63 11.5,59 8.5,59.6 C6.6,60 6,62 6,65.5 L6,78 C6,91.5 16,96 30,96 C44,96 54,91.5 54,78 L54,26 C54,12.5 44,8 30,8 C16,8 6,12.5 6,26 L6,38.5 C6,42 6.6,44 8.5,44.4 C11.5,45 14.5,41 17.2,36.5 C21.2,29.8 25.2,23.4 31.2,24.5 C36.8,25.5 39.8,33.5 39.6,40.5 L38.3,40.5 C38.2,37.4 37.6,35 36.2,33.2 C33,29.2 28.5,30 24.8,35.8 C20.2,43 16.2,49.3 11.5,49.8 C7.5,50.2 4,49 4,44.5 Z"/>
+                            <path fill="#DFC487" d="M39,44.5 Q40.5,50.5 49.5,52 Q40.5,53.5 39,59.5 Q37.5,53.5 28.5,52 Q37.5,50.5 39,44.5 Z"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight shrink-0">
+                        <div class="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#DFC487] whitespace-nowrap">DearC Candle</div>
+                        <div class="text-[11px] font-medium tracking-wider text-[#DFC487]/85 whitespace-nowrap">Nến thơm &amp; Quà tặng</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/85">
+                    <a href="#home" class="hover:text-gold-light transition-colors">Trải Nghiệm</a>
+                    <a href="#collection" class="hover:text-gold-light transition-colors">Combo Nến Đôi</a>
+                    <a href="#story" class="hover:text-gold-light transition-colors">Câu Chuyện</a>
+                    <a href="#care" class="hover:text-gold-light transition-colors">Hướng Dẫn Sử Dụng</a>
+                </nav>
+
+                <!-- Search & Cart Controls -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Desktop Search -->
+                    <div class="hidden md:flex items-center relative">
+                        <input
+                            id="search-input"
+                            type="text"
+                            placeholder="Tìm mùi hương..."
+                            class="w-44 xl:w-56 pl-9 pr-3 py-2 rounded-full bg-navy-light/70 border border-white/15 text-xs text-white placeholder-white/55 focus:outline-none focus:border-gold transition-colors"
+                        />
+                        <svg class="w-4 h-4 text-gold-light/80 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button
+                        type="button"
+                        onclick="openCart()"
+                        aria-label="Mở giỏ hàng"
+                        class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-gold hover:bg-gold-light text-navy font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"></path>
+                        </svg>
+                        <span class="hidden sm:inline">Giỏ hàng</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-navy text-gold-light text-[11px] font-bold tabular-nums">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button
+                        type="button"
+                        onclick="toggleMobileMenu()"
+                        aria-label="Mở menu điều hướng"
+                        class="lg:hidden p-2 rounded-xl border border-white/15 text-gold-light hover:bg-navy-light transition-colors"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer Navigation -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10 space-y-3">
+                <div class="relative">
+                    <input
+                        id="mobile-search-input"
+                        type="text"
+                        placeholder="Tìm kiếm mùi hương DearC..."
+                        class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-navy-light/70 border border-white/15 text-sm text-white placeholder-white/55 focus:outline-none focus:border-gold"
+                    />
+                    <svg class="w-4 h-4 text-gold-light/80 absolute left-3 top-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+                    <a href="#home" onclick="toggleMobileMenu(false)" class="px-3 py-2 rounded-xl bg-white/5 text-white/90 hover:text-gold-light">Trải Nghiệm</a>
+                    <a href="#collection" onclick="toggleMobileMenu(false)" class="px-3 py-2 rounded-xl bg-white/5 text-white/90 hover:text-gold-light">Combo Nến Đôi</a>
+                    <a href="#story" onclick="toggleMobileMenu(false)" class="px-3 py-2 rounded-xl bg-white/5 text-white/90 hover:text-gold-light">Câu Chuyện</a>
+                    <a href="#care" onclick="toggleMobileMenu(false)" class="px-3 py-2 rounded-xl bg-white/5 text-white/90 hover:text-gold-light">Hướng Dẫn Sử Dụng</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO: INTERACTIVE SCENT HUB ==================== -->
+    <section id="home" class="relative bg-gradient-to-b from-white via-navy-tint/65 to-white overflow-hidden">
+        <div class="w-full px-3 sm:px-5 lg:px-8 xl:px-10 py-6 sm:py-8 lg:py-10 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center w-full max-w-6xl mx-auto mb-6 sm:mb-8">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy/5 border border-gold/50 text-gold-dark text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">
+                    <span>✦</span>
+                    <span>Nến Thơm Thủ Công &amp; Quà Tặng</span>
+                </div>
+                <h1 class="font-serif text-[clamp(1.2rem,4.3vw,3.25rem)] font-bold tracking-tight text-navy leading-tight whitespace-nowrap">
+                    Hương Nến Chữa Lành <span class="text-gold-dark">Tâm Hồn</span>
+                </h1>
+                <p class="mt-3 max-w-3xl mx-auto text-sm sm:text-base lg:text-lg text-navy/70 leading-relaxed">
+                    Chọn mùi hương yêu thích, phối màu hũ thủy tinh mờ và bấm trực tiếp vào hũ nến để mở nắp vàng ánh kim, thắp thử ánh lửa 1 bấc cotton ấm áp.
+                </p>
+            </div>
+
+            <!-- Unified Interactive Scent Hub Card (Full-Width 5 Collections x 5 Scent Tabs + Interactive Stage) -->
+            <div class="relative w-full rounded-3xl bg-gradient-to-br from-navy-dark via-navy to-[#233063] text-white border border-gold/25 shadow-2xl p-5 sm:p-7 lg:p-10 xl:p-12 overflow-hidden">
+                <!-- Subtle Ambient Light Accents Inside Hub -->
+                <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-gold/10 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl"></div>
+
+                <!-- Integrated 5 Collection Selector + 5 Scent Selector Bar Inside Hub -->
+                <div class="relative z-10 mb-7 pb-7 border-b border-white/15 space-y-4">
+                    <!-- Row 1: 5 Scent Collections (Always clean, never overlapping) -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-light flex items-center gap-1.5 shrink-0">
+                            <span>✦</span>
+                            <span>Bộ Sưu Tập:</span>
+                        </span>
+                        <div id="hub-collection-tabs" class="flex flex-wrap items-center gap-2">
+                            <!-- Rendered dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Row 2: 5 Numbered Pastel Scent Cards (01 - 05) for Selected Collection -->
+                    <div id="hub-scent-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-2.5 rounded-2xl bg-navy-dark/70 border border-white/15">
+                        <!-- Rendered dynamically by JS -->
+                    </div>
+                </div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
+                    <!-- Left: Interactive Candle Jar Showcase -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                        <!-- Clickable Jar Stage -->
+                        <div
+                            id="hub-jar-stage"
+                            onclick="toggleHubFlame()"
+                            role="button"
+                            tabindex="0"
+                            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleHubFlame();}"
+                            aria-label="Bấm vào hũ nến để mở nắp và thắp thử"
+                            class="relative w-full max-w-[380px] lg:max-w-[440px] aspect-[4/4.2] flex items-center justify-center cursor-pointer group select-none"
+                        >
+                            <!-- Soft Ambient Halo Behind Jar -->
+                            <div id="hub-ambient-halo" class="pointer-events-none absolute inset-5 rounded-full bg-sky-200/15 blur-3xl transition-all duration-700"></div>
+
+                            <!-- SVG Candle Container -->
+                            <div id="hub-vessel-mount" class="relative z-10 w-[265px] sm:w-[305px] lg:w-[345px] xl:w-[380px] transition-transform duration-300 group-hover:scale-[1.02]">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Light / Extinguish Pill Button -->
+                        <button
+                            id="hub-flame-btn"
+                            type="button"
+                            onclick="toggleHubFlame()"
+                            class="mt-2 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-xs sm:text-sm lg:text-base tracking-wide uppercase border-2 border-white/85 ring-2 ring-navy shadow-xl transition-all active:scale-95"
+                        >
+                            <span id="hub-flame-icon">✨</span>
+                            <span id="hub-flame-btn-text">BẤM VÀO HŨ ĐỂ THẮP THỬ</span>
+                        </button>
+
+                        <!-- Specs & Disclaimer -->
+                        <p class="mt-3 text-xs sm:text-sm lg:text-base text-white/80 font-medium text-center">
+                            Hũ thủy tinh mờ · 1 bấc cotton
+                        </p>
+                        <p class="mt-1 text-xs italic text-white/50 text-center">
+                            Hình ảnh chỉ mang tính chất minh họa
+                        </p>
+                    </div>
+
+                    <!-- Right: Scent Details, Vessel Color Picker, Price & Actions -->
+                    <div class="lg:col-span-7 flex flex-col gap-6">
+                        <!-- Scent Title & Family Tag -->
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+                                <span id="hub-scent-tag" class="px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs sm:text-sm font-semibold">
+                                    Nhóm Hương Tươi Mát
+                                </span>
+                                <span id="hub-intensity-badge" class="px-3.5 py-1.5 rounded-full bg-white/10 text-white/85 text-xs sm:text-sm font-medium">
+                                    Độ tỏa hương: 4/5
+                                </span>
+                            </div>
+                            <h2 id="hub-scent-name" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+                                Cloud Nine
+                            </h2>
+                            <p id="hub-scent-desc" class="mt-2.5 text-sm sm:text-base lg:text-lg text-white/80 leading-relaxed">
+                                Cảm giác nhẹ bẫng giữa tầng mây sớm mai với cam bergamot dịu mát, trà trắng tinh khôi và nền xạ hương bông mềm mại.
+                            </p>
+                        </div>
+
+                        <!-- Fragrance Pyramid (3 Notes) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div class="p-4 lg:p-5 rounded-2xl bg-navy-dark/65 border border-white/10">
+                                <div class="text-xs uppercase tracking-wider text-gold-light font-semibold mb-1.5">Hương Đầu</div>
+                                <div id="hub-note-top" class="text-sm lg:text-base text-white/90 font-medium">Cam Bergamot, Bưởi Trắng</div>
+                            </div>
+                            <div class="p-4 lg:p-5 rounded-2xl bg-navy-dark/65 border border-white/10">
+                                <div class="text-xs uppercase tracking-wider text-gold-light font-semibold mb-1.5">Hương Giữa</div>
+                                <div id="hub-note-mid" class="text-sm lg:text-base text-white/90 font-medium">Trà Trắng, Hoa Linh Lan</div>
+                            </div>
+                            <div class="p-4 lg:p-5 rounded-2xl bg-navy-dark/65 border border-white/10">
+                                <div class="text-xs uppercase tracking-wider text-gold-light font-semibold mb-1.5">Hương Cuối</div>
+                                <div id="hub-note-base" class="text-sm lg:text-base text-white/90 font-medium">Xạ Hương Bông, Gỗ Tuyết Tùng</div>
+                            </div>
+                        </div>
+
+                        <!-- 10 Frosted Vessel Color Selector -->
+                        <div class="p-5 rounded-2xl bg-navy-dark/55 border border-white/10">
+                            <div class="flex items-center justify-between gap-2 mb-3.5">
+                                <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/80">
+                                    Chọn màu hũ thủy tinh mờ (10 màu)
+                                </span>
+                                <span id="hub-color-name" class="text-xs sm:text-sm font-semibold text-gold-light">
+                                    Xanh Navy Đậm
+                                </span>
+                            </div>
+                            <div id="hub-color-swatches" class="flex flex-wrap items-center gap-3">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Price & Add to Cart Row -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/15">
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-white/60">
+                                    GIÁ NIÊM YẾT · KÈM HỘP QUÀ &amp; NẮP KIM LOẠI
+                                </div>
+                                <div id="hub-price" class="mt-0.5 font-sans tabular-nums tracking-tight text-3xl sm:text-4xl font-bold text-gold-light">
+                                    499.000Đ
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5">
+                                <!-- Quantity Stepper -->
+                                <div class="inline-flex items-center rounded-full bg-navy-dark/80 border border-white/20 p-1.5">
+                                    <button type="button" onclick="changeHubQty(-1)" class="w-9 h-9 rounded-full hover:bg-white/10 text-white font-bold transition-colors" aria-label="Giảm số lượng">−</button>
+                                    <span id="hub-qty" class="w-10 text-center font-sans tabular-nums text-base font-bold text-white">1</span>
+                                    <button type="button" onclick="changeHubQty(1)" class="w-9 h-9 rounded-full hover:bg-white/10 text-white font-bold transition-colors" aria-label="Tăng số lượng">+</button>
+                                </div>
+
+                                <!-- Add to Cart -->
+                                <button
+                                    type="button"
+                                    onclick="addHubProductToCart()"
+                                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-sm lg:text-base shadow-lg transition-all active:scale-95"
+                                >
+                                    <span>Thêm Vào Giỏ Hàng</span>
+                                    <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COLLECTION SECTION (COMBO NẾN ĐÔI) ==================== -->
+    <section id="collection" class="py-16 sm:py-20 bg-white">
+        <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7 reveal">
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-widest text-gold-dark mb-2">✦ Bộ Sưu Tập DearC · Combo Nến Đôi</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">
+                        Combo Nến Đôi – Gửi Trao Dịu Êm
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-navy/70 max-w-2xl">
+                        Tự do phối 2 mùi hương yêu thích hoặc chọn các combo gợi ý sẵn. Tùy chỉnh màu riêng cho từng ly và thắp thử trực tiếp ngay trên từng combo.
+                    </p>
+                </div>
+
+                <!-- Combo Offer Highlight Badge -->
+                <div class="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-full bg-navy-tint border border-gold/40 text-navy text-xs font-semibold">
+                    <span class="text-gold-dark">✦</span>
+                    <span>Ưu đãi Combo Đôi · Tiết kiệm <strong class="font-sans tabular-nums text-gold-dark">99.000Đ</strong> &amp; Miễn phí gói quà</span>
+                </div>
+            </div>
+
+            <!-- Quick Collection Filter Bar for Combos -->
+            <div id="combo-scent-filters" class="flex flex-wrap items-center gap-2 mb-8 reveal">
+                <button type="button" onclick="setComboFilter('all')" data-combo-filter="all" class="combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy text-gold-light border border-navy transition-all">Tất cả Combo</button>
+                <button type="button" onclick="setComboFilter('custom')" data-combo-filter="custom" class="combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy-tint text-navy hover:bg-navy/10 border border-transparent transition-all">✦ Tự Mix Theo Ý</button>
+                <button type="button" onclick="setComboFilter('signature')" data-combo-filter="signature" class="combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy-tint text-navy hover:bg-navy/10 border border-transparent transition-all">Thanh Lịch</button>
+                <button type="button" onclick="setComboFilter('floral')" data-combo-filter="floral" class="combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy-tint text-navy hover:bg-navy/10 border border-transparent transition-all">Hoa Cỏ</button>
+                <button type="button" onclick="setComboFilter('sweet-fruity')" data-combo-filter="sweet-fruity" class="combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy-tint text-navy hover:bg-navy/10 border border-transparent transition-all">Trái Cây Ngọt</button>
+                <button type="button" onclick="setComboFilter('fresh-orchard')" data-combo-filter="fresh-orchard" class="combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy-tint text-navy hover:bg-navy/10 border border-transparent transition-all">Tươi Mát</button>
+                <button type="button" onclick="setComboFilter('woody-warm')" data-combo-filter="woody-warm" class="combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy-tint text-navy hover:bg-navy/10 border border-transparent transition-all">Gỗ &amp; Ấm Áp</button>
+            </div>
+
+            <!-- Horizontal Row of Interactive 2-Candle Combo Cards (Custom Builder + Curated Combos) -->
+            <div id="products-grid" class="flex flex-wrap justify-center gap-6">
+                <!-- Rendered dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BRAND STORY SECTION ==================== -->
+    <section id="story" class="py-16 sm:py-20 bg-navy-tint">
+        <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <div class="text-xs font-bold uppercase tracking-widest text-gold-dark mb-2">✦ Câu Chuyện DearC</div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">
+                    Một Chút Bình Yên Cho Bạn
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-navy/75 leading-relaxed">
+                    Mỗi hũ nến DearC được rót thủ công theo từng mẻ nhỏ, giữ trọn độ mịn của sáp đậu nành tự nhiên và hương thơm tinh dầu.
+                </p>
+            </div>
+
+            <div class="reveal max-w-4xl mx-auto rounded-3xl bg-white border border-gold/30 shadow-md px-6 sm:px-10 lg:px-14 py-9 sm:py-12 relative overflow-hidden">
+                <!-- Subtle Gold Corner Glow -->
+                <div class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gold/10 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-navy/5 blur-3xl"></div>
+
+                <div class="relative z-10 space-y-5 text-sm sm:text-base lg:text-[17px] text-navy/85 leading-relaxed sm:leading-8 text-center">
+                    <p>
+                        Giữa những bộn bề của cuộc sống, đôi khi chúng ta quên mất việc dành thời gian cho chính mình.
+                    </p>
+                    <p>
+                        Sau một ngày dài làm việc, những áp lực, lo toan và mệt mỏi cứ thế theo ta trở về nhà. Có những ngày chẳng cần điều gì quá lớn lao, chỉ mong được chậm lại một chút, hít thở thật sâu và tìm thấy sự bình yên trong chính không gian của mình.
+                    </p>
+                    <p>
+                        DearC tin rằng, hương thơm có thể khơi gợi cảm xúc, ánh nến có thể mang đến sự ấm áp, và một khoảnh khắc nhỏ dành riêng cho bản thân cũng có thể trở thành khởi đầu cho những điều dịu dàng hơn.
+                    </p>
+                    <p>
+                        Mỗi ngọn nến DearC được tạo nên với mong muốn mang đến một khoảng lặng giữa cuộc sống vội vã. Nơi bạn có thể gác lại những muộn phiền, thả lỏng tâm trí và để hương thơm nhẹ nhàng bao quanh từng khoảnh khắc.
+                    </p>
+                    <p>
+                        Chúng tôi không mong nến có thể xóa đi mọi mệt mỏi hay tổn thương. DearC chỉ mong mỗi lần thắp nến, bạn có thêm một lý do để yêu thương, vỗ về và lắng nghe chính mình.
+                    </p>
+
+                    <div class="pt-6 mt-6 border-t border-gold/30 space-y-2">
+                        <p class="font-serif text-lg sm:text-2xl font-bold text-gold-dark tracking-wide">
+                            DearC – Light a candle, find your calm.
+                        </p>
+                        <p class="font-serif italic text-base sm:text-lg text-navy/90">
+                            Một ngọn nến nhỏ, một khoảng trời bình yên dành riêng cho bạn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CANDLE CARE GUIDE ==================== -->
+    <section id="care" class="py-16 sm:py-20 bg-white">
+        <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <div class="text-xs font-bold uppercase tracking-widest text-gold-dark mb-2">✦ Hướng Dẫn Sử Dụng</div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">
+                    Hướng Dẫn Sử Dụng Nến
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="reveal p-6 rounded-3xl bg-cream border border-gold/25">
+                    <div class="font-sans tabular-nums text-xs font-bold text-gold-dark mb-2">BƯỚC 01</div>
+                    <h3 class="font-serif text-lg font-bold text-navy mb-2">Cắt Bấc 5mm Trước Khi Đốt</h3>
+                    <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">Luôn tỉa đầu tim bấc cotton còn khoảng 5mm để ngọn lửa cháy tròn đều, không bị muội khói.</p>
+                </div>
+                <div class="reveal p-6 rounded-3xl bg-cream border border-gold/25">
+                    <div class="font-sans tabular-nums text-xs font-bold text-gold-dark mb-2">BƯỚC 02</div>
+                    <h3 class="font-serif text-lg font-bold text-navy mb-2">Đốt Lần Đầu 2 – 3 Giờ</h3>
+                    <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">Để sáp tan chảy đều tới sát thành ly thủy tinh giúp tránh tình trạng lõm bề mặt nến.</p>
+                </div>
+                <div class="reveal p-6 rounded-3xl bg-cream border border-gold/25">
+                    <div class="font-sans tabular-nums text-xs font-bold text-gold-dark mb-2">BƯỚC 03</div>
+                    <h3 class="font-serif text-lg font-bold text-navy mb-2">Tắt Nến Nhẹ Nhàng</h3>
+                    <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">Dùng chụp tắt nến hoặc nhúng nhẹ bấc vào sáp lỏng rồi dựng lại để hạn chế khói trắng.</p>
+                </div>
+                <div class="reveal p-6 rounded-3xl bg-cream border border-gold/25">
+                    <div class="font-sans tabular-nums text-xs font-bold text-gold-dark mb-2">BƯỚC 04</div>
+                    <h3 class="font-serif text-lg font-bold text-navy mb-2">Đậy Nắp Khi Không Dùng</h3>
+                    <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">Đậy kín nắp kim loại vàng ánh kim sau khi sáp nguội hẳn để giữ trọn độ thơm tinh dầu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-dark text-white/80 border-t border-gold/25">
+        <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#17214C] border border-[#DFC487]/60 flex items-center justify-center shrink-0">
+                            <svg viewBox="0 0 60 104" class="w-6 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path fill="#DFC487" d="M4,24 C4,7 15,2 30,2 C45,2 56,7 56,24 L56,80 C56,97 45,102 30,102 C15,102 4,97 4,80 L4,59.5 C4,55 7.5,53.8 11.5,54.2 C16.2,54.7 20.2,61 24.8,68.2 C28.5,74 33,74.8 36.2,70.8 C37.6,69 38.2,66.6 38.3,63.5 L39.6,63.5 C39.8,70.5 36.8,78.5 31.2,79.5 C25.2,80.6 21.2,74.2 17.2,67.5 C14.5,63 11.5,59 8.5,59.6 C6.6,60 6,62 6,65.5 L6,78 C6,91.5 16,96 30,96 C44,96 54,91.5 54,78 L54,26 C54,12.5 44,8 30,8 C16,8 6,12.5 6,26 L6,38.5 C6,42 6.6,44 8.5,44.4 C11.5,45 14.5,41 17.2,36.5 C21.2,29.8 25.2,23.4 31.2,24.5 C36.8,25.5 39.8,33.5 39.6,40.5 L38.3,40.5 C38.2,37.4 37.6,35 36.2,33.2 C33,29.2 28.5,30 24.8,35.8 C20.2,43 16.2,49.3 11.5,49.8 C7.5,50.2 4,49 4,44.5 Z"/>
+                                <path fill="#DFC487" d="M39,44.5 Q40.5,50.5 49.5,52 Q40.5,53.5 39,59.5 Q37.5,53.5 28.5,52 Q37.5,50.5 39,44.5 Z"/>
+                            </svg>
+                        </div>
+                        <div class="leading-tight">
+                            <div class="font-serif text-lg font-bold text-[#DFC487] whitespace-nowrap">DearC Candle</div>
+                            <div class="text-[11px] text-[#DFC487]/80 whitespace-nowrap">Nến thơm &amp; Quà tặng</div>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed text-white/65 max-w-sm">
+                        DearC gửi gắm sự dịu dàng trong từng ánh nến, để bạn vừa tìm thấy bình yên cho riêng mình, vừa trao đi những yêu thương chân thành.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-light mb-3">Khám Phá</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#home" class="hover:text-gold-light transition-colors">Trải nghiệm thắp nến thử</a></li>
+                        <li><a href="#collection" class="hover:text-gold-light transition-colors">Combo Nến Đôi – Gửi Trao Dịu Êm</a></li>
+                        <li><a href="#story" class="hover:text-gold-light transition-colors">Câu chuyện DearC</a></li>
+                        <li><a href="#care" class="hover:text-gold-light transition-colors">Hướng Dẫn Sử Dụng</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-light mb-3">Liên Hệ &amp; Đặt Quà Tặng</h4>
+                    <ul class="space-y-2 text-xs text-white/70">
+                        <li>📍 S10.05 Vinhome Grand Park, Quận 9, TP. HCM</li>
+                        <li>📞 Hotline: <a href="tel:0909220064" class="hover:text-gold-light transition-colors">0909220064</a> - <a href="tel:0796227688" class="hover:text-gold-light transition-colors">0796227688</a></li>
+                        <li>✉️ Email: <a href="mailto:dearc.business@gmail.com" class="hover:text-gold-light transition-colors">dearc.business@gmail.com</a></li>
+                        <li>🕒 09:00 – 21:00 mỗi ngày</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/50">
+                © 2026 DearC Candle. Thiết kế tinh tế cho không gian sống an yên.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CART DRAWER ==================== -->
+    <div id="cart-overlay" onclick="closeCart()" class="hidden fixed inset-0 z-50 bg-navy-dark/60 backdrop-blur-sm"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 bg-navy text-white flex items-center justify-between border-b border-gold/25">
+            <div>
+                <h3 class="font-serif text-lg font-bold text-gold-light">Giỏ Hàng DearC</h3>
+                <p class="text-[11px] text-white/70">Miễn phí gói quà &amp; thiệp chúc mừng</p>
+            </div>
+            <button type="button" onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold" aria-label="Đóng giỏ hàng">✕</button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Rendered by JS -->
+        </div>
+
+        <div class="p-5 bg-navy-tint border-t border-navy/10 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-navy/75">Tạm tính</span>
+                <span id="cart-total" class="font-sans tabular-nums tracking-tight text-xl font-bold text-navy">0Đ</span>
+            </div>
+            <button
+                type="button"
+                onclick="openCheckout()"
+                class="w-full py-3.5 rounded-full bg-navy hover:bg-navy-light text-gold-light font-bold text-sm shadow-lg transition-all active:scale-95"
+            >
+                Tiến Hành Đặt Hàng →
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-gold/30 max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-navy-tint hover:bg-navy hover:text-gold-light font-bold transition-colors">✕</button>
+
+            <h3 class="font-serif text-2xl font-bold text-navy mb-1">Xác Nhận Đặt Hàng</h3>
+            <p class="text-xs text-navy/65 mb-5">DearC sẽ liên hệ xác nhận đơn hàng &amp; giao hàng tận nơi.</p>
+
+            <form id="checkout-form" onsubmit="submitCheckout(event)" novalidate class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Họ và tên người nhận *</label>
+                    <input
+                        id="checkout-name"
+                        type="text"
+                        required
+                        oninvalid="this.setCustomValidity('Vui lòng nhập họ và tên người nhận.')"
+                        oninput="this.setCustomValidity('')"
+                        placeholder="Nguyễn Minh Anh"
+                        class="w-full px-4 py-2.5 rounded-xl border border-navy/20 text-sm focus:outline-none focus:border-navy"
+                    />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Số điện thoại *</label>
+                    <input
+                        id="checkout-phone"
+                        type="tel"
+                        inputmode="numeric"
+                        pattern="[0-9]{9,11}"
+                        maxlength="11"
+                        required
+                        placeholder="09xxxxxxxx"
+                        oninvalid="this.setCustomValidity(this.validity.valueMissing ? 'Vui lòng nhập số điện thoại.' : 'Vui lòng nhập số điện thoại hợp lệ (9–11 chữ số).')"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, ''); this.setCustomValidity('');"
+                        class="w-full px-4 py-2.5 rounded-xl border border-navy/20 text-sm tabular-nums focus:outline-none focus:border-navy"
+                    />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Địa chỉ giao hàng *</label>
+                    <input
+                        id="checkout-address"
+                        type="text"
+                        required
+                        oninvalid="this.setCustomValidity('Vui lòng nhập địa chỉ giao hàng.')"
+                        oninput="this.setCustomValidity('')"
+                        placeholder="Số nhà, đường, phường/xã, quận/huyện..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-navy/20 text-sm focus:outline-none focus:border-navy"
+                    />
+                </div>
+                <div class="p-4 rounded-2xl bg-cream border border-gold/40 flex flex-col items-center text-center">
+                    <div class="text-xs font-bold uppercase tracking-wider text-navy mb-2">Quét Mã QR Chuyển Khoản</div>
+                    <div id="qr-card-box" class="w-52 sm:w-56 bg-white p-3.5 rounded-2xl border border-navy/10 shadow-sm flex flex-col items-center">
+                        <!-- Custom Uploaded QR Image from Google Drive -->
+                        <img
+                            id="qr-custom-img"
+                            src="https://lh3.googleusercontent.com/d/1UeyT0oxfL0wleNaWMSJn0izCBgm2910D"
+                            onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='https://drive.google.com/thumbnail?id=1UeyT0oxfL0wleNaWMSJn0izCBgm2910D&sz=w800';}else{this.classList.add('hidden');document.getElementById('qr-vector-wrap').classList.remove('hidden');}"
+                            alt="Mã QR Thanh Toán"
+                            class="w-full h-auto rounded-xl object-contain"
+                        />
+
+                        <!-- Scannable QR with Center Orange-Gold Triangle Emblem (Fallback) -->
+                        <div id="qr-vector-wrap" class="hidden w-full flex flex-col items-center">
+                            <div class="relative w-44 h-44 sm:w-48 sm:h-48">
+                                <canvas id="tcb-vietqr-canvas" width="290" height="290" class="w-full h-full block"></canvas>
+                                <!-- Center Orange-Gold Triangle Emblem matching QR.jpg -->
+                                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-2xs">
+                                        <svg viewBox="0 0 64 64" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="qrTriTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#E66414"/>
+                                                    <stop offset="100%" stop-color="#F79E1B"/>
+                                                </linearGradient>
+                                                <linearGradient id="qrTriRight" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#FDB827"/>
+                                                    <stop offset="100%" stop-color="#EA6A12"/>
+                                                </linearGradient>
+                                                <linearGradient id="qrTriLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#F38218"/>
+                                                    <stop offset="100%" stop-color="#DF580C"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <!-- Outer Rounded Triangle Split into 3 Facets -->
+                                            <polygon points="10,14 54,14 32,26" fill="url(#qrTriTop)"/>
+                                            <polygon points="54,14 32,54 32,26" fill="url(#qrTriRight)"/>
+                                            <polygon points="10,14 32,54 32,26" fill="url(#qrTriLeft)"/>
+                                            <!-- Inner White Play-Style Triangle -->
+                                            <polygon points="24,21 43,29 26,40" fill="#FFFFFF"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-[11px] text-navy/65">Hỗ trợ thanh toán COD hoặc quét mã QR chuyển khoản</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-navy-tint flex items-center justify-between">
+                    <span class="text-xs font-semibold text-navy/75">Tổng thanh toán</span>
+                    <span id="checkout-total" class="font-sans tabular-nums tracking-tight text-xl font-bold text-navy">499.000Đ</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-sm shadow-lg transition-all">
+                    Hoàn Tất Đặt Hàng
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-5 py-3 rounded-full bg-navy text-gold-light border border-gold/50 shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+            <span>✦</span>
+            <span id="toast-message">Đã thêm vào giỏ hàng</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        // ==================== CẤU HÌNH ẢNH MÃ QR CỐ ĐỊNH CHO WEBSITE ====================
+        // Dán link Google Drive / link ảnh trực tiếp của QR.jpg vào đây nếu muốn cố định vĩnh viễn:
+        const STATIC_QR_IMAGE_URL = 'https://lh3.googleusercontent.com/d/1UeyT0oxfL0wleNaWMSJn0izCBgm2910D';
+
+        // ==================== DATA: 10 UNIFORM FROSTED VESSEL COLORS ====================
+        const VESSEL_COLORS = [
+            { id: 'dark-blue', name: 'Xanh Navy Đậm', hex: '#1E3B75', labelBg: '#17214C', rimHex: '#254687' },
+            { id: 'light-blue', name: 'Xanh Biển Nhạt', hex: '#7FA1D4', labelBg: '#17214C', rimHex: '#7395C6' },
+            { id: 'pink', name: 'Hồng Nhạt', hex: '#F7C3D2', labelBg: '#17214C', rimHex: '#EBB4C3' },
+            { id: 'red', name: 'Đỏ', hex: '#C62828', labelBg: '#17214C', rimHex: '#B52323' },
+            { id: 'green', name: 'Xanh Lá', hex: '#2E6B3A', labelBg: '#17214C', rimHex: '#285E32' },
+            { id: 'brown', name: 'Nâu', hex: '#8B5E3C', labelBg: '#17214C', rimHex: '#7A5233' },
+            { id: 'grey', name: 'Xám', hex: '#6D6D6D', labelBg: '#17214C', rimHex: '#606060' },
+            { id: 'purple', name: 'Tím', hex: '#7B4FA1', labelBg: '#17214C', rimHex: '#6D458F' },
+            { id: 'white', name: 'Trắng', hex: '#F5F2ED', labelBg: '#17214C', rimHex: '#E5E0D7' },
+            { id: 'orange', name: 'Cam', hex: '#FF8A3D', labelBg: '#17214C', rimHex: '#E87933' }
+        ];
+
+        // ==================== DATA: 5 SCENT COLLECTIONS ====================
+        const COLLECTIONS = [
+            { id: 'signature', name: 'Hương Thanh Lịch', shortName: 'Thanh Lịch' },
+            { id: 'floral', name: 'Hương Hoa Cỏ', shortName: 'Hoa Cỏ' },
+            { id: 'sweet-fruity', name: 'Trái Cây Ngọt', shortName: 'Trái Cây Ngọt' },
+            { id: 'fresh-orchard', name: 'Tươi Mát', shortName: 'Tươi Mát' },
+            { id: 'woody-warm', name: 'Gỗ & Ấm Áp', shortName: 'Gỗ & Ấm Áp' }
+        ];
+
+        // ==================== DATA: 25 DEARC SCENTS ====================
+        const PRODUCTS = [
+            // ---------- GROUP 1: HƯƠNG THANH LỊCH ----------
+            {
+                id: 'cloud-nine',
+                collection: 'signature',
+                name: 'Cloud Nine',
+                labelLines: ['CLOUD', 'NINE'],
+                labelFontSize: 20,
+                category: 'fresh',
+                categoryLabel: 'Thanh Lịch · Nhóm Hương Tươi Mát',
+                price: 499000,
+                defaultColor: 'dark-blue',
+                intensity: '4/5',
+                tabSub: 'Tươi Mát',
+                tabBg: '#DCE9FA',
+                tabBorder: '#A6C6F5',
+                tabAccent: '#3B82F6',
+                desc: 'Cảm giác nhẹ bẫng giữa tầng mây sớm mai với cam bergamot dịu mát, trà trắng tinh khôi và nền xạ hương bông mềm mại.',
+                notes: {
+                    top: 'Cam Bergamot, Bưởi Trắng',
+                    mid: 'Trà Trắng, Hoa Linh Lan',
+                    base: 'Xạ Hương Bông, Gỗ Tuyết Tùng'
+                }
+            },
+            {
+                id: 'lavender-noir',
+                collection: 'signature',
+                name: 'Lavender Noir',
+                labelLines: ['LAVENDER', 'NOIR'],
+                labelFontSize: 16.5,
+                category: 'warm',
+                categoryLabel: 'Thanh Lịch · Thư Giãn & Ấm Áp',
+                price: 499000,
+                defaultColor: 'purple',
+                intensity: '4.5/5',
+                tabSub: 'Thư Giãn',
+                tabBg: '#EAE0FA',
+                tabBorder: '#CBB2F5',
+                tabAccent: '#8B5CF6',
+                desc: 'Oải hương Provence thanh tĩnh hòa quyện đậu tonka ngọt dịu và gỗ đàn hương, xoa dịu tâm trí cho giấc ngủ sâu.',
+                notes: {
+                    top: 'Oải Hương Pháp, Cam Ngọt',
+                    mid: 'Xô Thơm, Hoa Diên Vĩ',
+                    base: 'Đậu Tonka, Gỗ Đàn Hương'
+                }
+            },
+            {
+                id: 'floral-daisy',
+                collection: 'signature',
+                name: 'Floral Daisy',
+                labelLines: ['FLORAL', 'DAISY'],
+                labelFontSize: 18.5,
+                category: 'floral',
+                categoryLabel: 'Thanh Lịch · Hương Hoa Cỏ Thanh Khiết',
+                price: 499000,
+                defaultColor: 'white',
+                intensity: '3.8/5',
+                tabSub: 'Thanh Khiết',
+                tabBg: '#FAF2D4',
+                tabBorder: '#F2DFA3',
+                tabAccent: '#EAB308',
+                desc: 'Khu vườn hoa cúc trắng ngập nắng sớm điểm xuyết lê chín mọng và hoa nhài tinh tế, mang lại sức sống trong trẻo.',
+                notes: {
+                    top: 'Lê Chín, Lá Violet Xanh',
+                    mid: 'Hoa Cúc Họa Mi, Hoa Nhài',
+                    base: 'Gỗ Trắng, Vani Nhẹ'
+                }
+            },
+            {
+                id: 'dolce-gabbana',
+                collection: 'signature',
+                name: 'Dolce & Gabbana',
+                labelLines: ['DOLCE &', 'GABBANA'],
+                labelFontSize: 14.5,
+                category: 'warm',
+                categoryLabel: 'Thanh Lịch · Sang Trọng & Quyến Rũ',
+                price: 499000,
+                defaultColor: 'brown',
+                intensity: '5/5',
+                tabSub: 'Sang Trọng',
+                tabBg: '#FCE7C8',
+                tabBorder: '#F5CE96',
+                tabAccent: '#D97706',
+                desc: 'Chiều sâu tinh tế lấy cảm hứng Địa Trung Hải với chanh vàng Sicilian, hoa cam neroli cùng nền hổ phách ấm áp.',
+                notes: {
+                    top: 'Chanh Sicilian, Táo Xanh',
+                    mid: 'Hoa Cam Neroli, Hoa Hồng Trắng',
+                    base: 'Hổ Phách, Gỗ Tuyết Tùng'
+                }
+            },
+            {
+                id: 'peony-blush',
+                collection: 'signature',
+                name: 'Peony Blush',
+                labelLines: ['PEONY', 'BLUSH'],
+                labelFontSize: 18.5,
+                category: 'floral',
+                categoryLabel: 'Thanh Lịch · Hoa Cỏ Ngọt Ngào',
+                price: 499000,
+                defaultColor: 'pink',
+                intensity: '4.2/5',
+                tabSub: 'Ngọt Ngào',
+                tabBg: '#FBE1EB',
+                tabBorder: '#F5B8D0',
+                tabAccent: '#EC4899',
+                desc: 'Cánh hoa mẫu đơn bung nở kiêu sa hòa quyện táo đỏ mọng và lớp da lộn mềm mượt đầy nữ tính, ấm áp.',
+                notes: {
+                    top: 'Táo Đỏ, Quả Mâm Xôi',
+                    mid: 'Hoa Mẫu Đơn, Hoa Hồng Nhung',
+                    base: 'Da Lộn Mềm, Xạ Hương Trắng'
+                }
+            },
+
+            // ---------- GROUP 2: HƯƠNG HOA CỎ ----------
+            {
+                id: 'pink-peony',
+                collection: 'floral',
+                name: 'Pink Peony',
+                labelLines: ['PINK', 'PEONY'],
+                labelFontSize: 18.5,
+                category: 'floral',
+                categoryLabel: 'Hoa Cỏ · Mẫu Đơn Hồng Dịu Dàng',
+                price: 499000,
+                defaultColor: 'pink',
+                intensity: '4.2/5',
+                tabSub: 'Mẫu Đơn Hồng',
+                tabBg: '#FDE8EF',
+                tabBorder: '#F6B8CE',
+                tabAccent: '#C81E51',
+                desc: 'Sắc hồng kiêu sa của những cánh mẫu đơn nở rộ quyện cùng đào trắng mọng nước và xạ hương tơ lụa mềm mại.',
+                notes: {
+                    top: 'Đào Trắng, Quả Vải Tươi',
+                    mid: 'Hoa Mẫu Đơn Hồng, Hoa Linh Lan',
+                    base: 'Xạ Hương Tơ Lụa, Gỗ Tuyết Tùng'
+                }
+            },
+            {
+                id: 'lavender',
+                collection: 'floral',
+                name: 'Lavender',
+                labelLines: ['LAVENDER', ''],
+                labelFontSize: 16.5,
+                category: 'floral',
+                categoryLabel: 'Hoa Cỏ · Oải Hương Thuần Khiết',
+                price: 499000,
+                defaultColor: 'purple',
+                intensity: '4.3/5',
+                tabSub: 'Oải Hương',
+                tabBg: '#EFE8FA',
+                tabBorder: '#CBB9F0',
+                tabAccent: '#5B2C8E',
+                desc: 'Cánh đồng oải hương tím biếc đón gió chiều, điểm xuyết hương thảo mộc thanh sạch giúp thư giãn sâu và an yên.',
+                notes: {
+                    top: 'Oải Hương Tươi, Lá Khuynh Diệp',
+                    mid: 'Hoa Oải Hương Provence, Xô Thơm',
+                    base: 'Gỗ Tuyết Tùng, Rêu Sồi Nhẹ'
+                }
+            },
+            {
+                id: 'hoa-sen',
+                collection: 'floral',
+                name: 'Lotus Blossom',
+                labelLines: ['LOTUS', 'BLOSSOM'],
+                labelFontSize: 17.5,
+                category: 'floral',
+                categoryLabel: 'Hoa Cỏ · Thanh Tịnh & Thuần Khiết',
+                price: 499000,
+                defaultColor: 'pink',
+                intensity: '3.9/5',
+                tabSub: 'Hoa Sen Thanh Khiết',
+                tabBg: '#FCEBF0',
+                tabBorder: '#F3C1CF',
+                tabAccent: '#B8335A',
+                desc: 'Hương sen hồng tinh khiết đọng sương sớm trên mặt hồ tĩnh lặng, hòa cùng trà xanh thanh mát và gỗ đàn hương dịu nhẹ.',
+                notes: {
+                    top: 'Lá Sen Non, Trà Xanh Sớm Mai',
+                    mid: 'Hoa Sen Hồng, Hoa Nhài Trắng',
+                    base: 'Gỗ Đàn Hương, Xạ Hương Thanh'
+                }
+            },
+            {
+                id: 'rose-cream',
+                collection: 'floral',
+                name: 'Rose Cream',
+                labelLines: ['ROSE', 'CREAM'],
+                labelFontSize: 18.5,
+                category: 'floral',
+                categoryLabel: 'Hoa Cỏ · Hồng Kem Ngọt Mịn',
+                price: 499000,
+                defaultColor: 'red',
+                intensity: '4.4/5',
+                tabSub: 'Hồng Kem',
+                tabBg: '#FAE6EC',
+                tabBorder: '#EEB7C7',
+                tabAccent: '#9E2A47',
+                desc: 'Cánh hoa hồng nhung quyện lớp kem vani mịn màng đầy lãng mạn, gợi cảm giác ấm áp như một cái ôm dịu dàng.',
+                notes: {
+                    top: 'Quả Mâm Xôi Đỏ, Cam Bergamot',
+                    mid: 'Hoa Hồng Nhung, Kem Sữa Tươi',
+                    base: 'Vani Madagascar, Hổ Phách Nhẹ'
+                }
+            },
+            {
+                id: 'spring-hody',
+                collection: 'floral',
+                name: 'Spring Hody',
+                labelLines: ['SPRING', 'HODY'],
+                labelFontSize: 18.5,
+                category: 'floral',
+                categoryLabel: 'Hoa Cỏ · Sức Sống Mùa Xuân',
+                price: 499000,
+                defaultColor: 'green',
+                intensity: '4.0/5',
+                tabSub: 'Cỏ Hoa Xuân',
+                tabBg: '#EAF4EA',
+                tabBorder: '#B9DCB9',
+                tabAccent: '#1E5E2A',
+                desc: 'Làn gió xuân trong lành mang theo hương cỏ non mơn mởn, hoa lan Nam Phi và chồi xanh tràn đầy năng lượng tích cực.',
+                notes: {
+                    top: 'Cỏ Non Mùa Xuân, Chanh Xanh',
+                    mid: 'Hoa Lan Nam Phi, Hoa Thủy Tiên',
+                    base: 'Cỏ Hương Bài, Gỗ Trắng'
+                }
+            },
+
+            // ---------- GROUP 3: TRÁI CÂY NGỌT ----------
+            {
+                id: 'pumpkin-coconut',
+                collection: 'sweet-fruity',
+                name: 'Pumpkin & Coconut',
+                labelLines: ['PUMPKIN &', 'COCONUT'],
+                labelFontSize: 14.5,
+                category: 'sweet-fruity',
+                categoryLabel: 'Trái Cây Ngọt · Béo Bùi Ấm Áp',
+                price: 499000,
+                defaultColor: 'brown',
+                intensity: '4.6/5',
+                tabSub: 'Bí Đỏ & Dừa',
+                tabBg: '#FCECD9',
+                tabBorder: '#F2C697',
+                tabAccent: '#B85414',
+                desc: 'Sự hòa quyện béo ngậy của cốt dừa tươi và bí đỏ nướng thơm lừng, điểm chút đường nâu caramel ấm áp cho không gian.',
+                notes: {
+                    top: 'Cốt Dừa Tươi, Nhục Đậu Khấu Nhẹ',
+                    mid: 'Bí Đỏ Nướng, Kem Bơ Sữa',
+                    base: 'Đường Nâu Caramel, Vani Ấm'
+                }
+            },
+            {
+                id: 'citrus-spark',
+                collection: 'sweet-fruity',
+                name: 'Citrus Spark',
+                labelLines: ['CITRUS', 'SPARK'],
+                labelFontSize: 18.5,
+                category: 'sweet-fruity',
+                categoryLabel: 'Trái Cây Ngọt · Cam Chanh Rạng Rỡ',
+                price: 499000,
+                defaultColor: 'orange',
+                intensity: '4.3/5',
+                tabSub: 'Cam Chanh',
+                tabBg: '#FDF3D7',
+                tabBorder: '#F3D993',
+                tabAccent: '#C58A12',
+                desc: 'Bùng nổ nguồn năng lượng tươi vui từ vỏ chanh vàng, quýt ngọt và tinh dầu sả chanh thanh khiết đánh thức mọi giác quan.',
+                notes: {
+                    top: 'Chanh Vàng, Quýt Ngọt Mọng',
+                    mid: 'Hoa Cam Neroli, Cỏ Roi Ngựa',
+                    base: 'Xạ Hương Sáng, Gỗ Tuyết Tùng'
+                }
+            },
+            {
+                id: 'orange-joy',
+                collection: 'sweet-fruity',
+                name: 'Orange Joy',
+                labelLines: ['ORANGE', 'JOY'],
+                labelFontSize: 18.5,
+                category: 'sweet-fruity',
+                categoryLabel: 'Trái Cây Ngọt · Cam Ngọt Hân Hoan',
+                price: 499000,
+                defaultColor: 'orange',
+                intensity: '4.4/5',
+                tabSub: 'Cam Ngọt',
+                tabBg: '#FDE9DA',
+                tabBorder: '#F6C29B',
+                tabAccent: '#D95D14',
+                desc: 'Múi cam chín mọng nắng hòa cùng mật ong rừng ngọt thanh, lan tỏa bầu không khí ấm cúng, rạng rỡ niềm vui.',
+                notes: {
+                    top: 'Cam Chín Mọng, Cam Đỏ Valencia',
+                    mid: 'Hoa Cam Trắng, Mật Ong Rừng',
+                    base: 'Hổ Phách Ngọt, Đậu Tonka'
+                }
+            },
+            {
+                id: 'royal-grape',
+                collection: 'sweet-fruity',
+                name: 'Royal Grape',
+                labelLines: ['ROYAL', 'GRAPE'],
+                labelFontSize: 18.5,
+                category: 'sweet-fruity',
+                categoryLabel: 'Trái Cây Ngọt · Nho Tím Quyến Rũ',
+                price: 499000,
+                defaultColor: 'purple',
+                intensity: '4.5/5',
+                tabSub: 'Nho Tím',
+                tabBg: '#F2E6FA',
+                tabBorder: '#D4B5EE',
+                tabAccent: '#6B218A',
+                desc: 'Hương nho tím chín mọng căng tràn sức sống quyện cùng quả lý chua đen và chút rượu vang ngọt dịu đầy lôi cuốn.',
+                notes: {
+                    top: 'Nho Tím Chín Mọng, Lý Chua Đen',
+                    mid: 'Hoa Violet, Quả Mọng Đỏ',
+                    base: 'Gỗ Sồi Mềm, Xạ Hương Ngọt'
+                }
+            },
+            {
+                id: 'sour-cherry',
+                collection: 'sweet-fruity',
+                name: 'Sour Cherry',
+                labelLines: ['SOUR', 'CHERRY'],
+                labelFontSize: 18.5,
+                category: 'sweet-fruity',
+                categoryLabel: 'Trái Cây Ngọt · Anh Đào Chua Ngọt',
+                price: 499000,
+                defaultColor: 'red',
+                intensity: '4.7/5',
+                tabSub: 'Anh Đào Đỏ',
+                tabBg: '#FDE6EC',
+                tabBorder: '#F5B5C7',
+                tabAccent: '#BE1844',
+                desc: 'Vị chua thanh xen lẫn ngọt ngào quyến rũ của trái anh đào đỏ thẫm, điểm xuyết hạnh nhân nướng và vani nồng nàn.',
+                notes: {
+                    top: 'Anh Đào Đỏ, Quả Mâm Xôi Đen',
+                    mid: 'Hoa Anh Đào, Hạnh Nhân Ngọt',
+                    base: 'Vani Ấm, Gỗ Đàn Hương'
+                }
+            },
+
+            // ---------- GROUP 4: TƯƠI MÁT ----------
+            {
+                id: 'homestead-apple',
+                collection: 'fresh-orchard',
+                name: 'Homestead Apple',
+                labelLines: ['HOMESTEAD', 'APPLE'],
+                labelFontSize: 13.8,
+                category: 'fresh-orchard',
+                categoryLabel: 'Tươi Mát · Táo Đỏ Vườn Nhà',
+                price: 499000,
+                defaultColor: 'red',
+                intensity: '4.2/5',
+                tabSub: 'Táo Đỏ',
+                tabBg: '#FCE7EA',
+                tabBorder: '#F3B7C0',
+                tabAccent: '#B91C32',
+                desc: 'Hương táo đỏ giòn ngọt vừa hái từ khu vườn yên bình, hòa quyện lê tươi và lá xanh mang lại cảm giác gần gũi, thân thương.',
+                notes: {
+                    top: 'Táo Đỏ Giòn, Lá Táo Xanh',
+                    mid: 'Lê Chín Mọng, Hoa Táo Trắng',
+                    base: 'Gỗ Tuyết Tùng Nhẹ, Xạ Hương Sạch'
+                }
+            },
+            {
+                id: 'green-grapefruit',
+                collection: 'fresh-orchard',
+                name: 'Green Grapefruit',
+                labelLines: ['GREEN', 'GRAPEFRUIT'],
+                labelFontSize: 13.5,
+                category: 'fresh-orchard',
+                categoryLabel: 'Tươi Mát · Bưởi Xanh Thanh Khiết',
+                price: 499000,
+                defaultColor: 'green',
+                intensity: '4.4/5',
+                tabSub: 'Bưởi Xanh',
+                tabBg: '#EBF4E7',
+                tabBorder: '#BBD8AE',
+                tabAccent: '#2B5B1E',
+                desc: 'Tinh dầu vỏ bưởi xanh thanh mát tự nhiên kết hợp bạc hà dịu nhẹ, giúp thanh lọc không khí và xua tan căng thẳng tức thì.',
+                notes: {
+                    top: 'Vỏ Bưởi Xanh, Chanh Xanh',
+                    mid: 'Hoa Bưởi Trắng, Lá Bạc Hà',
+                    base: 'Cỏ Hương Bài, Gỗ Trắng'
+                }
+            },
+            {
+                id: 'lush-apple',
+                collection: 'fresh-orchard',
+                name: 'Lush Apple',
+                labelLines: ['LUSH', 'APPLE'],
+                labelFontSize: 19,
+                category: 'fresh-orchard',
+                categoryLabel: 'Tươi Mát · Táo Xanh Mọng Nước',
+                price: 499000,
+                defaultColor: 'green',
+                intensity: '4.1/5',
+                tabSub: 'Táo Xanh',
+                tabBg: '#EAF4E8',
+                tabBorder: '#B7D9B1',
+                tabAccent: '#255E22',
+                desc: 'Cảm giác sảng khoái từ những trái táo xanh mọng nước quyện dưa leo mát lạnh và hoa linh lan trong trẻo.',
+                notes: {
+                    top: 'Táo Xanh Giòn, Dưa Leo Tươi',
+                    mid: 'Hoa Linh Lan, Trà Trắng',
+                    base: 'Xạ Hương Bông, Rêu Xanh'
+                }
+            },
+            {
+                id: 'summer-dew',
+                collection: 'fresh-orchard',
+                name: 'Summer Dew',
+                labelLines: ['SUMMER', 'DEW'],
+                labelFontSize: 18.5,
+                category: 'fresh-orchard',
+                categoryLabel: 'Tươi Mát · Sương Sớm Mùa Hè',
+                price: 499000,
+                defaultColor: 'light-blue',
+                intensity: '3.9/5',
+                tabSub: 'Sương Sớm',
+                tabBg: '#FDF3DC',
+                tabBorder: '#F2D89B',
+                tabAccent: '#C58B17',
+                desc: 'Giọt sương mai đọng trên thảm cỏ mùa hạ, hòa cùng dưa lưới thanh ngọt và làn gió biển mát lành đầy thư thái.',
+                notes: {
+                    top: 'Sương Mai, Dưa Lưới Thanh Mát',
+                    mid: 'Hoa Súng Trắng, Trà Xanh',
+                    base: 'Gỗ Lũa Biển, Xạ Hương Mịn'
+                }
+            },
+            {
+                id: 'sunny-orange',
+                collection: 'fresh-orchard',
+                name: 'Sunny Orange',
+                labelLines: ['SUNNY', 'ORANGE'],
+                labelFontSize: 18.5,
+                category: 'fresh-orchard',
+                categoryLabel: 'Tươi Mát · Cam Nắng Ban Mai',
+                price: 499000,
+                defaultColor: 'orange',
+                intensity: '4.3/5',
+                tabSub: 'Cam Nắng',
+                tabBg: '#FDE8DC',
+                tabBorder: '#F4BE9F',
+                tabAccent: '#D84315',
+                desc: 'Nắng vàng rực rỡ xuyên qua tán cam tươi, mang đến hương cam quýt mọng nước thanh thoát và tràn đầy sinh khí.',
+                notes: {
+                    top: 'Cam Vàng Nắng Mai, Quýt Đường',
+                    mid: 'Lá Cam Petitgrain, Hoa Nhài Nhẹ',
+                    base: 'Gỗ Tuyết Tùng Trắng, Hổ Phách Nhẹ'
+                }
+            },
+
+            // ---------- GROUP 5: GỖ & ẤM ÁP ----------
+            {
+                id: 'grey-wood',
+                collection: 'woody-warm',
+                name: 'Grey Wood',
+                labelLines: ['GREY', 'WOOD'],
+                labelFontSize: 19,
+                category: 'woody-warm',
+                categoryLabel: 'Gỗ & Ấm Áp · Gỗ Trầm Tinh Tế',
+                price: 499000,
+                defaultColor: 'grey',
+                intensity: '4.4/5',
+                tabSub: 'Gỗ Xám Trầm',
+                tabBg: '#EDEDED',
+                tabBorder: '#C7C7C7',
+                tabAccent: '#4A4A4A',
+                desc: 'Nét trầm tĩnh hiện đại của gỗ tuyết tùng xám, tiêu đen dịu nhẹ và rêu sồi, tạo chiều sâu sang trọng cho phòng làm việc.',
+                notes: {
+                    top: 'Tiêu Đen Nhẹ, Cam Bergamot',
+                    mid: 'Gỗ Tuyết Tùng Xám, Cỏ Hương Bài',
+                    base: 'Rêu Sồi, Xạ Hương Khói Nhẹ'
+                }
+            },
+            {
+                id: 'beachwood',
+                collection: 'woody-warm',
+                name: 'Beachwood',
+                labelLines: ['BEACH', 'WOOD'],
+                labelFontSize: 19,
+                category: 'woody-warm',
+                categoryLabel: 'Gỗ & Ấm Áp · Gỗ Lũa Bờ Biển',
+                price: 499000,
+                defaultColor: 'light-blue',
+                intensity: '4.2/5',
+                tabSub: 'Gỗ Biển',
+                tabBg: '#E4EFF9',
+                tabBorder: '#AFCBE8',
+                tabAccent: '#134E8E',
+                desc: 'Hương gỗ lũa phơi nắng bên bờ biển hòa cùng muối biển khoáng đạt và xô thơm, mang lại cảm giác tự do, phóng khoáng.',
+                notes: {
+                    top: 'Muối Biển Khoáng Đạt, Gió Đại Dương',
+                    mid: 'Gỗ Lũa Phơi Nắng, Lá Xô Thơm',
+                    base: 'Hổ Phách Trắng, Gỗ Đàn Hương'
+                }
+            },
+            {
+                id: 'tamwood',
+                collection: 'woody-warm',
+                name: 'Tamwood',
+                labelLines: ['TAM', 'WOOD'],
+                labelFontSize: 20,
+                category: 'woody-warm',
+                categoryLabel: 'Gỗ & Ấm Áp · Gỗ Đàn Hương Sâu Lắng',
+                price: 499000,
+                defaultColor: 'brown',
+                intensity: '4.6/5',
+                tabSub: 'Gỗ Ấm Sâu',
+                tabBg: '#ECEEE4',
+                tabBorder: '#C5C9B2',
+                tabAccent: '#485226',
+                desc: 'Sự kết hợp cổ điển của gỗ đàn hương phương Đông, gỗ hồng sắc và thảo quả ấm nồng giúp tĩnh tâm, thiền định.',
+                notes: {
+                    top: 'Thảo Quả Ấm, Lá Bách Xù',
+                    mid: 'Gỗ Đàn Hương, Gỗ Hồng Sắc',
+                    base: 'Hổ Phách Trầm, Nhựa Thơm Benzoin'
+                }
+            },
+            {
+                id: 'cinnamon',
+                collection: 'woody-warm',
+                name: 'Cinnamon',
+                labelLines: ['CINNAMON', ''],
+                labelFontSize: 16.5,
+                category: 'woody-warm',
+                categoryLabel: 'Gỗ & Ấm Áp · Quế Ấm Nồng Nàn',
+                price: 499000,
+                defaultColor: 'brown',
+                intensity: '4.8/5',
+                tabSub: 'Quế Ấm',
+                tabBg: '#F6EAE4',
+                tabBorder: '#DFBFB0',
+                tabAccent: '#8C3319',
+                desc: 'Thanh quế vỏ ấm nồng quyện đinh hương và chút vani ngọt dịu, sưởi ấm không gian những ngày mưa se lạnh.',
+                notes: {
+                    top: 'Vỏ Quế Ấm, Vỏ Cam Khô',
+                    mid: 'Đinh Hương, Nhục Đậu Khấu',
+                    base: 'Gỗ Tuyết Tùng, Vani Ấm'
+                }
+            },
+            {
+                id: 'hinoki',
+                collection: 'woody-warm',
+                name: 'Hinoki',
+                labelLines: ['HINOKI', ''],
+                labelFontSize: 19.5,
+                category: 'woody-warm',
+                categoryLabel: 'Gỗ & Ấm Áp · Gỗ Bách Nhật Bản',
+                price: 499000,
+                defaultColor: 'green',
+                intensity: '4.5/5',
+                tabSub: 'Gỗ Bách Nhật',
+                tabBg: '#E7EDE7',
+                tabBorder: '#B8C7B9',
+                tabAccent: '#234427',
+                desc: 'Hương gỗ bách Hinoki Nhật Bản thanh tao như bước vào khu rừng sau mưa, mang đến sự tĩnh tại, cân bằng và thư thái.',
+                notes: {
+                    top: 'Lá Thông Tươi, Cam Yuzu Nhẹ',
+                    mid: 'Gỗ Bách Hinoki, Gỗ Tuyết Tùng',
+                    base: 'Rêu Rừng, Cỏ Hương Bài'
+                }
+            }
+        ];
+
+        // ==================== DATA: 15 CURATED BEST-SELLER DUO CANDLE COMBOS ====================
+        const COMBOS = [
+            {
+                id: 'combo-cn-ln',
+                collectionTag: 'signature',
+                name: 'Cloud Nine + Lavender Noir',
+                badge: 'Thanh Lịch · Sáng Tươi & Đêm Dịu',
+                desc: 'Cân bằng trọn vẹn một ngày: tươi mát nhẹ bẫng buổi sớm cùng Cloud Nine và lắng đọng sâu lắng trước giấc ngủ cùng Lavender Noir.',
+                scent1Id: 'cloud-nine',
+                scent2Id: 'lavender-noir',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-fd-pb',
+                collectionTag: 'signature',
+                name: 'Floral Daisy + Peony Blush',
+                badge: 'Thanh Lịch · Vườn Hoa Lãng Mạn',
+                desc: 'Bộ đôi hoa cỏ được yêu thích nhất: cúc họa mi thanh khiết quyện cùng cánh mẫu đơn kiêu sa, ngọt ngào đầy nữ tính.',
+                scent1Id: 'floral-daisy',
+                scent2Id: 'peony-blush',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-cn-dg',
+                collectionTag: 'signature',
+                name: 'Cloud Nine + Dolce & Gabbana',
+                badge: 'Thanh Lịch · Dấu Ấn Tinh Tế',
+                desc: 'Món quà đẳng cấp dành cho người trân quý: chiều sâu quyến rũ của hổ phách Dolce & Gabbana cân bằng cùng nét thanh tao từ Cloud Nine.',
+                scent1Id: 'cloud-nine',
+                scent2Id: 'dolce-gabbana',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-hs-pp',
+                collectionTag: 'floral',
+                name: 'Lotus Blossom + Pink Peony',
+                badge: 'Hoa Cỏ · Thanh Tịnh & Kiêu Sa',
+                desc: 'Nét thanh khiết của hoa sen đọng sương sớm hòa quyện cùng sắc mẫu đơn hồng dịu dàng đầy nữ tính.',
+                scent1Id: 'hoa-sen',
+                scent2Id: 'pink-peony',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-lv-rc',
+                collectionTag: 'floral',
+                name: 'Lavender + Rose Cream',
+                badge: 'Hoa Cỏ · Thư Giãn & Ngọt Mịn',
+                desc: 'Oải hương Provence thanh tĩnh kết hợp cùng hoa hồng nhung quyện kem vani ấm áp cho buổi tối thật dịu êm.',
+                scent1Id: 'lavender',
+                scent2Id: 'rose-cream',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-sh-hs',
+                collectionTag: 'floral',
+                name: 'Spring Hody + Lotus Blossom',
+                badge: 'Hoa Cỏ · Ban Mai Trong Trẻo',
+                desc: 'Làn gió xuân cỏ non mơn mởn của Spring Hody nâng niu hương hoa sen thanh tịnh trên mặt hồ tĩnh lặng.',
+                scent1Id: 'spring-hody',
+                scent2Id: 'hoa-sen',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-pc-cn',
+                collectionTag: 'sweet-fruity',
+                name: 'Pumpkin & Coconut + Cinnamon',
+                badge: 'Trái Cây Ngọt · Ấm Áp Mùa Lễ',
+                desc: 'Bộ đôi ấm cúng bậc nhất với cốt dừa bí đỏ béo bùi quyện cùng vỏ quế thơm nồng sưởi ấm mọi góc nhỏ.',
+                scent1Id: 'pumpkin-coconut',
+                scent2Id: 'cinnamon',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-cs-oj',
+                collectionTag: 'sweet-fruity',
+                name: 'Citrus Spark + Orange Joy',
+                badge: 'Trái Cây Ngọt · Năng Lượng Rạng Rỡ',
+                desc: 'Bùng nổ tinh thần tích cực với hương chanh vàng rạng rỡ và cam chín mọng mật ong ngọt lành.',
+                scent1Id: 'citrus-spark',
+                scent2Id: 'orange-joy',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-rg-sc',
+                collectionTag: 'sweet-fruity',
+                name: 'Royal Grape + Sour Cherry',
+                badge: 'Trái Cây Ngọt · Ngọt Ngào Quyến Rũ',
+                desc: 'Sự giao thoa lôi cuốn giữa nho tím chín mọng và anh đào đỏ chua ngọt điểm xuyết vani mềm mại.',
+                scent1Id: 'royal-grape',
+                scent2Id: 'sour-cherry',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-gg-sd',
+                collectionTag: 'fresh-orchard',
+                name: 'Green Grapefruit + Summer Dew',
+                badge: 'Tươi Mát · Thanh Lọc Tâm Trí',
+                desc: 'Vỏ bưởi xanh tự nhiên kết hợp giọt sương mai mùa hạ giúp làm mới không gian và xua tan mệt mỏi.',
+                scent1Id: 'green-grapefruit',
+                scent2Id: 'summer-dew',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-ha-la',
+                collectionTag: 'fresh-orchard',
+                name: 'Homestead Apple + Lush Apple',
+                badge: 'Tươi Mát · Vườn Táo Bốn Mùa',
+                desc: 'Trọn vẹn hương táo đỏ giòn ngọt quyện cùng táo xanh mọng nước thanh mát, tươi mới mỗi ngày.',
+                scent1Id: 'homestead-apple',
+                scent2Id: 'lush-apple',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-so-gg',
+                collectionTag: 'fresh-orchard',
+                name: 'Sunny Orange + Green Grapefruit',
+                badge: 'Tươi Mát · Nắng Mai Sảng Khoái',
+                desc: 'Nắng cam ban mai rực rỡ hòa cùng tinh dầu bưởi xanh thanh khiết mang lại nguồn sinh khí dồi dào.',
+                scent1Id: 'sunny-orange',
+                scent2Id: 'green-grapefruit',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-hk-bw',
+                collectionTag: 'woody-warm',
+                name: 'Hinoki + Beachwood',
+                badge: 'Gỗ & Ấm Áp · Rừng & Biển Bình Yên',
+                desc: 'Gỗ bách Hinoki Nhật Bản thanh tao gặp gỡ gỗ lũa bờ biển khoáng đạt, tái hiện kỳ nghỉ dưỡng an nhiên.',
+                scent1Id: 'hinoki',
+                scent2Id: 'beachwood',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-gw-tw',
+                collectionTag: 'woody-warm',
+                name: 'Grey Wood + Tamwood',
+                badge: 'Gỗ & Ấm Áp · Trầm Tĩnh & Sang Trọng',
+                desc: 'Bộ đôi gỗ trầm tinh tế giữa tuyết tùng xám hiện đại và đàn hương phương Đông sâu lắng, lý tưởng để thiền định.',
+                scent1Id: 'grey-wood',
+                scent2Id: 'tamwood',
+                price: 899000,
+                originalPrice: 998000
+            },
+            {
+                id: 'combo-cm-hk',
+                collectionTag: 'woody-warm',
+                name: 'Cinnamon + Hinoki',
+                badge: 'Gỗ & Ấm Áp · Ấm Nồng & Tĩnh Tại',
+                desc: 'Hương quế ấm nồng sưởi ấm không gian cân bằng hoàn hảo với nét thanh sạch, tĩnh tại của gỗ bách Hinoki.',
+                scent1Id: 'cinnamon',
+                scent2Id: 'hinoki',
+                price: 899000,
+                originalPrice: 998000
+            }
+        ];
+
+        // ==================== GLOBAL APP STATE ====================
+        const state = {
+            hubCollection: 'signature',
+            hubIndex: 0, // Index within PRODUCTS (0..24)
+            hubColorId: 'dark-blue',
+            hubLit: false,
+            hubFlameAnim: 'idle', // 'idle' | 'igniting' | 'extinguishing'
+            hubQty: 1,
+            comboFilter: 'all',
+            searchQuery: '',
+            cart: [],
+            customCombo: {
+                scent1Id: 'cloud-nine',
+                scent2Id: 'hinoki',
+                color1: 'dark-blue',
+                color2: 'green',
+                activeSlot: 1,
+                lit: false,
+                flameAnim: 'idle',
+                qty: 1
+            },
+            comboStates: {} // Independent color1, color2, activeSlot, flame & qty state for each duo combo
+        };
+
+        // ==================== HELPER FUNCTIONS ====================
+        function getProductById(productId) {
+            return PRODUCTS.find((p) => p.id === productId) || PRODUCTS[0];
+        }
+
+        function getComboState(comboId) {
+            if (!state.comboStates[comboId]) {
+                const combo = COMBOS.find((c) => c.id === comboId);
+                const p1 = getProductById(combo ? combo.scent1Id : 'cloud-nine');
+                const p2 = getProductById(combo ? combo.scent2Id : 'lavender-noir');
+                state.comboStates[comboId] = {
+                    color1: p1.defaultColor,
+                    color2: p2.defaultColor,
+                    activeSlot: 1, // 1 = Ly 1, 2 = Ly 2
+                    lit: false,
+                    flameAnim: 'idle',
+                    qty: 1
+                };
+            }
+            return state.comboStates[comboId];
+        }
+
+        function getVesselColor(colorId) {
+            return VESSEL_COLORS.find((c) => c.id === colorId) || VESSEL_COLORS[0];
+        }
+
+        function formatVND(amount) {
+            const num = Number(amount) || 0;
+            return num.toLocaleString('vi-VN').replace(/,/g, '.') + 'Đ';
+        }
+
+        function escapeSvgText(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        // ==================== CANDLE VESSEL SVG GENERATOR (AUTHENTIC DEARC SQUARE LABEL & EMBLEM, 1 CENTERED WICK, 3D GOLD LID) ====================
+        function createCandleVesselSVG(product, colorId, isLit, uid, animMode = 'idle') {
+            const v = getVesselColor(colorId || product.defaultColor);
+            const line1 = escapeSvgText((product.labelLines && product.labelLines[0]) || product.name.toUpperCase());
+            const line2 = escapeSvgText((product.labelLines && product.labelLines[1]) || '');
+            const titleSize = product.labelFontSize || 18;
+            const idPrefix = 'dc_' + String(uid).replace(/[^a-zA-Z0-9_-]/g, '');
+
+            const showLid = !isLit || animMode === 'igniting';
+            let lidAnimClass = '';
+            if (isLit && animMode === 'igniting') lidAnimClass = 'animate-lid-open';
+            else if (!isLit && animMode === 'extinguishing') lidAnimClass = 'animate-lid-close';
+
+            const showSmoke = !isLit && animMode === 'extinguishing';
+
+            return `
+            <svg viewBox="0 0 240 276" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hũ nến ${escapeSvgText(product.name)} 320g 1 bấc cotton">
+                <defs>
+                    <!-- Gold Metallic Lid Gradients -->
+                    <linearGradient id="${idPrefix}_lidTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#D4AF37"/>
+                        <stop offset="28%" stop-color="#F6E3A1"/>
+                        <stop offset="55%" stop-color="#E5C56B"/>
+                        <stop offset="82%" stop-color="#C9A22D"/>
+                        <stop offset="100%" stop-color="#B08A1E"/>
+                    </linearGradient>
+                    <linearGradient id="${idPrefix}_lidSide" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#B58E22"/>
+                        <stop offset="30%" stop-color="#EED27C"/>
+                        <stop offset="58%" stop-color="#D4AF37"/>
+                        <stop offset="85%" stop-color="#B89122"/>
+                        <stop offset="100%" stop-color="#9A7616"/>
+                    </linearGradient>
+
+                    <!-- Warm Flame & Glow Gradients -->
+                    <radialGradient id="${idPrefix}_ambientGlow" cx="50%" cy="48%" r="50%">
+                        <stop offset="0%" stop-color="#FFE082" stop-opacity="0.72"/>
+                        <stop offset="45%" stop-color="#FFB74D" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#FF9800" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="${idPrefix}_innerJarGlow" cx="50%" cy="18%" r="65%">
+                        <stop offset="0%" stop-color="#FFE699" stop-opacity="0.34"/>
+                        <stop offset="55%" stop-color="#FFB74D" stop-opacity="0.10"/>
+                        <stop offset="100%" stop-color="#FFB74D" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="${idPrefix}_flameOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFDE7"/>
+                        <stop offset="38%" stop-color="#FFD54F"/>
+                        <stop offset="78%" stop-color="#FF9800"/>
+                        <stop offset="100%" stop-color="#E65100"/>
+                    </linearGradient>
+                    <linearGradient id="${idPrefix}_flameCore" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="70%" stop-color="#FFF59D"/>
+                        <stop offset="100%" stop-color="#64B5F6" stop-opacity="0.85"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Soft Ground Shadow -->
+                <ellipse cx="120" cy="260" rx="64" ry="9" fill="#0A1026" opacity="0.26"/>
+
+                <!-- Warm Radial Aura Behind Flame When Lit -->
+                ${isLit ? `
+                <g class="animate-glow-pulse">
+                    <circle cx="120" cy="48" r="68" fill="url(#${idPrefix}_ambientGlow)"/>
+                </g>
+                ` : ''}
+
+                <!-- UNIFORM COLOR FROSTED GLASS JAR BODY -->
+                <path
+                    d="M52,72
+                       L188,72
+                       L182,238
+                       Q181,254 164,256
+                       L76,256
+                       Q59,254 58,238
+                       Z"
+                    fill="${v.hex}"
+                    stroke="${v.id === 'white' ? '#DCD6CB' : (v.id === 'dark-blue' ? '#36589E' : 'none')}"
+                    stroke-width="${v.id === 'white' || v.id === 'dark-blue' ? '1' : '0'}"
+                />
+
+                <!-- Subtle Warm Translucency Through Frosted Glass When Lit -->
+                ${isLit ? `
+                <path
+                    d="M52,72
+                       L188,72
+                       L182,238
+                       Q181,254 164,256
+                       L76,256
+                       Q59,254 58,238
+                       Z"
+                    fill="url(#${idPrefix}_innerJarGlow)"
+                />
+                ` : ''}
+
+                <!-- Jar Top Rim -->
+                <ellipse cx="120" cy="72" rx="68" ry="12" fill="${v.id === 'dark-blue' ? v.rimHex : v.hex}" stroke="${v.id === 'white' ? '#DCD6CB' : (v.id === 'dark-blue' ? '#3B60AB' : 'none')}" stroke-width="${v.id === 'white' || v.id === 'dark-blue' ? '1' : '0'}"/>
+
+                <!-- Natural Soy Wax Surface Inside Jar -->
+                <ellipse cx="120" cy="73.5" rx="60" ry="9.5" fill="#F8F5EE"/>
+                <ellipse cx="120" cy="74.5" rx="54" ry="7.2" fill="#EFEAE0" opacity="0.7"/>
+
+                <!-- SINGLE CENTERED COTTON WICK (x = 120) -->
+                <g>
+                    <ellipse cx="120" cy="74" rx="5.5" ry="1.8" fill="#DCD4C4"/>
+                    <line x1="120" y1="74" x2="120" y2="57" stroke="#2D2620" stroke-width="2.7" stroke-linecap="round"/>
+                    ${isLit ? `<circle cx="120" cy="57.5" r="2.2" fill="#FF6D00"/>` : ''}
+                </g>
+
+                <!-- IGNITION SPARK + SINGLE CENTERED FLAME (ANCHORED STRICTLY TO WICK TIP AT x=120, y=58.5) -->
+                ${isLit ? `
+                <g>
+                    ${animMode === 'igniting' ? `
+                    <g class="animate-ignite-spark">
+                        <circle cx="120" cy="55" r="10" fill="#FFF59D" opacity="0.85"/>
+                        <path d="M120,39 L122,52 L134,55 L122,58 L120,70 L118,58 L106,55 L118,52 Z" fill="#FFE082"/>
+                    </g>
+                    ` : ''}
+                    <g class="${animMode === 'igniting' ? 'flame-ignite-wrap' : ''}">
+                        <g class="flame-flicker-body">
+                            <path
+                                d="M120,16
+                                   C128,28 133,40 131,49.5
+                                   C129.5,55.5 125.2,58.5 120,58.5
+                                   C114.8,58.5 110.5,55.5 109,49.5
+                                   C107,40 112,28 120,16 Z"
+                                fill="url(#${idPrefix}_flameOuter)"
+                            />
+                            <path
+                                d="M120,31
+                                   C124.5,39 126.5,46 125.2,52
+                                   C124.2,55.6 122.2,57.5 120,57.5
+                                   C117.8,57.5 115.8,55.6 114.8,52
+                                   C113.5,46 115.5,39 120,31 Z"
+                                fill="url(#${idPrefix}_flameCore)"
+                            />
+                        </g>
+                    </g>
+                </g>
+                ` : ''}
+
+                <!-- GENTLE SMOKE WISP WHEN EXTINGUISHED -->
+                ${showSmoke ? `
+                <g class="animate-smoke-wisp">
+                    <path d="M120,55 Q113,42 121,31 T118,10" fill="none" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+                    <path d="M120,55 Q127,44 119,33 T124,14" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                </g>
+                ` : ''}
+
+                <!-- AUTHENTIC DEARC 1:1 SQUARE NAVY LABEL WITH SINGLE CHAMPAGNE GOLD BORDER (1A–5A) -->
+                <g>
+                    <rect x="67" y="109" width="106" height="106" rx="1" fill="${v.labelBg}"/>
+                    <rect x="69.5" y="111.5" width="101" height="101" rx="0.5" fill="none" stroke="#DFC487" stroke-width="1.05"/>
+
+                    <!-- Authentic DearC Pill & 4-Point Star Emblem -->
+                    <g transform="translate(113.2, 116) scale(0.225)">
+                        <path fill="#DFC487" d="M4,24 C4,7 15,2 30,2 C45,2 56,7 56,24 L56,80 C56,97 45,102 30,102 C15,102 4,97 4,80 L4,59.5 C4,55 7.5,53.8 11.5,54.2 C16.2,54.7 20.2,61 24.8,68.2 C28.5,74 33,74.8 36.2,70.8 C37.6,69 38.2,66.6 38.3,63.5 L39.6,63.5 C39.8,70.5 36.8,78.5 31.2,79.5 C25.2,80.6 21.2,74.2 17.2,67.5 C14.5,63 11.5,59 8.5,59.6 C6.6,60 6,62 6,65.5 L6,78 C6,91.5 16,96 30,96 C44,96 54,91.5 54,78 L54,26 C54,12.5 44,8 30,8 C16,8 6,12.5 6,26 L6,38.5 C6,42 6.6,44 8.5,44.4 C11.5,45 14.5,41 17.2,36.5 C21.2,29.8 25.2,23.4 31.2,24.5 C36.8,25.5 39.8,33.5 39.6,40.5 L38.3,40.5 C38.2,37.4 37.6,35 36.2,33.2 C33,29.2 28.5,30 24.8,35.8 C20.2,43 16.2,49.3 11.5,49.8 C7.5,50.2 4,49 4,44.5 Z"/>
+                        <path fill="#DFC487" d="M39,44.5 Q40.5,50.5 49.5,52 Q40.5,53.5 39,59.5 Q37.5,53.5 28.5,52 Q37.5,50.5 39,44.5 Z"/>
+                    </g>
+
+                    <!-- DearC Wordmark -->
+                    <text x="120" y="151" text-anchor="middle" fill="#DFC487" font-family="'Cormorant Garamond', 'Noto Serif', serif" font-size="14" font-weight="500" letter-spacing="0.4">DearC</text>
+
+                    <!-- 2-Line Bold Uppercase White Serif Scent Name (Constrained Inside Gold Frame) -->
+                    <text x="120" y="${line2 ? '172' : '180'}" text-anchor="middle" fill="#FFFFFF" font-family="'Cormorant Garamond', 'Noto Serif', serif" font-size="${titleSize}" font-weight="700" letter-spacing="0.2" ${line1.length >= 9 ? 'textLength="86" lengthAdjust="spacingAndGlyphs"' : ''}>${line1}</text>
+                    ${line2 ? `<text x="120" y="189" text-anchor="middle" fill="#FFFFFF" font-family="'Cormorant Garamond', 'Noto Serif', serif" font-size="${titleSize}" font-weight="700" letter-spacing="0.2" ${line2.length >= 9 ? 'textLength="86" lengthAdjust="spacingAndGlyphs"' : ''}>${line2}</text>` : ''}
+
+                    <!-- White Serif Weight Spec -->
+                    <text x="120" y="205.5" text-anchor="middle" fill="#FFFFFF" font-family="'Cormorant Garamond', 'Noto Serif', serif" font-size="9" font-weight="600" letter-spacing="0.2">10.82 OZ (320g)</text>
+                </g>
+
+                <!-- 3D FITTED GOLD METALLIC LID -->
+                ${showLid ? `
+                <g class="${lidAnimClass}">
+                    <path
+                        d="M52.5,58
+                           L52.5,71.5
+                           A67.5,11.9 0 0,0 187.5,71.5
+                           L187.5,58
+                           Z"
+                        fill="url(#${idPrefix}_lidSide)"
+                    />
+                    <path
+                        d="M52.5,71.5 A67.5,11.9 0 0,0 187.5,71.5"
+                        fill="none"
+                        stroke="#F8E7A6"
+                        stroke-width="0.9"
+                        opacity="0.7"
+                    />
+                    <ellipse cx="120" cy="58" rx="67.5" ry="11.9" fill="url(#${idPrefix}_lidTop)" stroke="#F6E5A8" stroke-width="0.9"/>
+                    <ellipse cx="102" cy="55.5" rx="22" ry="2.6" fill="#FFFFFF" opacity="0.38"/>
+                </g>
+                ` : ''}
+            </svg>
+            `;
+        }
+
+        // ==================== HUB INTERACTIVE STAGE RENDERING ====================
+        function getHubCollectionProducts() {
+            return PRODUCTS.filter((p) => p.collection === state.hubCollection);
+        }
+
+        function renderHubControls() {
+            const colTabsEl = document.getElementById('hub-collection-tabs');
+            if (colTabsEl) {
+                colTabsEl.innerHTML = COLLECTIONS.map((col) => {
+                    const active = col.id === state.hubCollection;
+                    return `
+                        <button
+                            type="button"
+                            onclick="selectHubCollection('${col.id}')"
+                            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                                active
+                                    ? 'bg-gold text-navy shadow-md ring-2 ring-white/60'
+                                    : 'bg-navy-dark/80 text-white/80 hover:text-gold-light border border-white/15'
+                            }"
+                        >
+                            ${col.shortName}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const tabsEl = document.getElementById('hub-scent-tabs');
+            if (tabsEl) {
+                const groupProducts = getHubCollectionProducts();
+                tabsEl.innerHTML = groupProducts.map((p, idx) => {
+                    const globalIdx = PRODUCTS.findIndex((item) => item.id === p.id);
+                    const active = globalIdx === state.hubIndex;
+                    return `
+                        <button
+                            type="button"
+                            onclick="selectHubScent(${globalIdx})"
+                            style="background-color: ${p.tabBg}; border-color: ${active ? '#D4AF37' : p.tabBorder};"
+                            class="px-3.5 py-3 rounded-xl text-left transition-all border-2 ${
+                                active
+                                    ? 'ring-2 ring-gold ring-offset-2 ring-offset-navy-dark shadow-xl -translate-y-0.5 opacity-100'
+                                    : 'opacity-90 hover:opacity-100 hover:-translate-y-0.5 shadow-sm'
+                            }"
+                        >
+                            <div class="flex items-center justify-between gap-1.5 mb-1">
+                                <span
+                                    style="background-color: ${p.tabAccent};"
+                                    class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md text-[10px] font-bold tracking-wider text-white tabular-nums"
+                                >0${idx + 1}</span>
+                                ${active
+                                    ? `<span class="px-2 py-0.5 rounded-full bg-navy text-gold-light text-[10px] font-bold tracking-wide">✦ Đang chọn</span>`
+                                    : `<span style="color: ${p.tabAccent};" class="text-[11px] font-semibold truncate">${p.tabSub}</span>`
+                                }
+                            </div>
+                            <div class="font-serif text-sm lg:text-base font-bold text-navy truncate">${p.name}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const swatchesEl = document.getElementById('hub-color-swatches');
+            if (swatchesEl) {
+                swatchesEl.innerHTML = VESSEL_COLORS.map((c) => {
+                    const active = c.id === state.hubColorId;
+                    return `
+                        <button
+                            type="button"
+                            onclick="selectHubColor('${c.id}')"
+                            title="${c.name}"
+                            aria-label="Chọn màu hũ ${c.name}"
+                            style="background-color: ${c.hex};"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-all ${
+                                active
+                                    ? 'ring-2 ring-gold ring-offset-2 ring-offset-navy-dark scale-110 shadow-lg'
+                                    : 'border border-white/35 hover:scale-105 opacity-95 hover:opacity-100'
+                            }"
+                        ></button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderHubStage(animateSlide = false, direction = 0) {
+            const product = PRODUCTS[state.hubIndex] || PRODUCTS[0];
+            if (product.collection && state.hubCollection !== product.collection) {
+                state.hubCollection = product.collection;
+            }
+            const colorObj = getVesselColor(state.hubColorId);
+
+            const setTxt = (id, txt) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = txt;
+            };
+            setTxt('hub-scent-tag', product.categoryLabel);
+            setTxt('hub-intensity-badge', `Độ tỏa hương: ${product.intensity}`);
+            setTxt('hub-scent-name', product.name);
+            setTxt('hub-scent-desc', product.desc);
+            setTxt('hub-note-top', product.notes.top);
+            setTxt('hub-note-mid', product.notes.mid);
+            setTxt('hub-note-base', product.notes.base);
+            setTxt('hub-color-name', colorObj.name);
+            setTxt('hub-price', formatVND(product.price));
+            setTxt('hub-qty', String(state.hubQty));
+            setTxt('hub-flame-icon', state.hubLit ? '🔥' : '✨');
+            setTxt('hub-flame-btn-text', state.hubLit ? 'ĐANG THẮP · BẤM ĐỂ TẮT & ĐẬY NẮP' : 'BẤM VÀO HŨ ĐỂ THẮP THỬ');
+
+            const halo = document.getElementById('hub-ambient-halo');
+            if (halo) {
+                halo.className = state.hubLit
+                    ? 'pointer-events-none absolute inset-2 rounded-full bg-amber-300/25 blur-3xl transition-all duration-700 scale-110'
+                    : 'pointer-events-none absolute inset-5 rounded-full bg-sky-200/15 blur-3xl transition-all duration-700';
+            }
+
+            const mount = document.getElementById('hub-vessel-mount');
+            if (mount) {
+                mount.classList.remove('animate-jar-right', 'animate-jar-left', 'animate-jar-pop', 'candle-float-idle');
+                mount.innerHTML = createCandleVesselSVG(product, state.hubColorId, state.hubLit, 'hub', state.hubFlameAnim);
+
+                if (animateSlide) {
+                    void mount.offsetWidth;
+                    if (direction > 0) mount.classList.add('animate-jar-right');
+                    else if (direction < 0) mount.classList.add('animate-jar-left');
+                    else mount.classList.add('animate-jar-pop');
+                } else if (!state.hubLit) {
+                    mount.classList.add('candle-float-idle');
+                }
+            }
+
+            renderHubControls();
+        }
+
+        function selectHubCollection(collectionId) {
+            if (collectionId === state.hubCollection) return;
+            const prevColIdx = COLLECTIONS.findIndex((c) => c.id === state.hubCollection);
+            const nextColIdx = COLLECTIONS.findIndex((c) => c.id === collectionId);
+            const direction = nextColIdx >= prevColIdx ? 1 : -1;
+
+            state.hubCollection = collectionId;
+            const firstInCol = PRODUCTS.findIndex((p) => p.collection === collectionId);
+            if (firstInCol !== -1) {
+                state.hubIndex = firstInCol;
+                state.hubColorId = PRODUCTS[firstInCol].defaultColor;
+                state.hubFlameAnim = 'idle';
+            }
+            renderHubStage(true, direction);
+        }
+
+        function selectHubScent(index) {
+            if (index === state.hubIndex) return;
+            const direction = index > state.hubIndex ? 1 : -1;
+            state.hubIndex = index;
+            state.hubCollection = PRODUCTS[index].collection;
+            state.hubColorId = PRODUCTS[index].defaultColor;
+            state.hubFlameAnim = 'idle';
+            renderHubStage(true, direction);
+        }
+
+        function selectHubColor(colorId) {
+            state.hubColorId = colorId;
+            state.hubFlameAnim = 'idle';
+            renderHubStage(false, 0);
+        }
+
+        function toggleHubFlame() {
+            state.hubLit = !state.hubLit;
+            state.hubFlameAnim = state.hubLit ? 'igniting' : 'extinguishing';
+            renderHubStage(false, 0);
+        }
+
+        function changeHubQty(delta) {
+            state.hubQty = Math.max(1, Math.min(20, state.hubQty + delta));
+            const el = document.getElementById('hub-qty');
+            if (el) el.textContent = String(state.hubQty);
+        }
+
+        function addHubProductToCart() {
+            const product = PRODUCTS[state.hubIndex];
+            addToCart(product.id, state.hubColorId, state.hubQty);
+        }
+
+        // ==================== COLLECTION HORIZONTAL DUO COMBO CARDS (CUSTOM MIX + 15 CURATED COMBOS) ====================
+        function buildScentOptionsHTML(selectedId) {
+            return COLLECTIONS.map((col) => {
+                const items = PRODUCTS.filter((p) => p.collection === col.id);
+                const opts = items.map((p, i) => `
+                    <option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>
+                        0${i + 1}. ${p.name} (${p.tabSub})
+                    </option>
+                `).join('');
+                return `<optgroup label="✦ ${col.name}">${opts}</optgroup>`;
+            }).join('');
+        }
+
+        function buildCustomComboCardHTML() {
+            const cc = state.customCombo;
+            const p1 = getProductById(cc.scent1Id);
+            const p2 = getProductById(cc.scent2Id);
+            const col1 = getVesselColor(cc.color1);
+            const col2 = getVesselColor(cc.color2);
+            const activeColorId = cc.activeSlot === 1 ? cc.color1 : cc.color2;
+            const activeColorObj = cc.activeSlot === 1 ? col1 : col2;
+
+            const swatchesHTML = VESSEL_COLORS.map((c) => {
+                const active = c.id === activeColorId;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCustomComboColor('${c.id}')"
+                        title="${c.name}"
+                        aria-label="Chọn màu ${c.name} cho ly ${cc.activeSlot}"
+                        style="background-color: ${c.hex};"
+                        class="w-6 h-6 rounded-full transition-all ${
+                            active
+                                ? 'ring-2 ring-gold ring-offset-2 scale-110 shadow-md'
+                                : 'border border-navy/25 hover:scale-105'
+                        }"
+                    ></button>
+                `;
+            }).join('');
+
+            return `
+                <!-- Top Visual Duo Jar Stage -->
+                <div class="relative bg-gradient-to-b from-[#101836] via-navy to-[#243269] px-4 pt-6 pb-5 flex flex-col items-center justify-center text-white overflow-hidden">
+                    <div class="pointer-events-none absolute inset-4 rounded-full ${cc.lit ? 'bg-amber-300/30' : 'bg-gold/10'} blur-2xl transition-all duration-500"></div>
+
+                    <div class="relative z-20 w-full flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3.5 py-1.5 rounded-full bg-gold text-navy text-[11px] font-bold shadow-md">
+                            ✦ Tự Mix Theo Ý Bạn
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-gold/50 text-gold-light text-[10px] font-bold uppercase tracking-wide">
+                            Tùy Chọn 2 Ly
+                        </span>
+                    </div>
+
+                    <div
+                        onclick="toggleCustomComboFlame()"
+                        role="button"
+                        tabindex="0"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCustomComboFlame();}"
+                        aria-label="Thắp thử combo tự chọn"
+                        class="relative z-10 w-full flex items-end justify-center gap-1 sm:gap-2 py-1 cursor-pointer select-none group"
+                    >
+                        <div class="w-[140px] xl:w-[156px] -mr-2 transition-transform duration-300 group-hover:-translate-y-1">
+                            ${createCandleVesselSVG(p1, cc.color1, cc.lit, 'custom1', cc.flameAnim)}
+                        </div>
+                        <div class="w-[140px] xl:w-[156px] -ml-2 transition-transform duration-300 group-hover:-translate-y-1">
+                            ${createCandleVesselSVG(p2, cc.color2, cc.lit, 'custom2', cc.flameAnim)}
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="toggleCustomComboFlame()"
+                        class="relative z-10 mt-2 px-4 py-2 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-xs shadow-md transition-all active:scale-95"
+                    >
+                        ${cc.lit ? '🔥 Đang thắp 2 nến · Bấm để tắt' : '✨ Bấm thắp thử combo tự mix'}
+                    </button>
+                </div>
+
+                <!-- Bottom Custom Scent & Color Controls -->
+                <div class="p-5 flex-1 flex flex-col justify-between gap-4 bg-gradient-to-b from-cream/70 to-white">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy">Tự Chọn Combo 2 Mùi</h3>
+                        <p class="mt-1 text-xs sm:text-sm text-navy/75 leading-relaxed">
+                            Chọn 2 mùi hương bất kỳ của DearC và phối màu hũ riêng cho từng ly với giá ưu đãi combo.
+                        </p>
+
+                        <!-- 2 Scent Dropdowns -->
+                        <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="p-2.5 rounded-xl bg-white border border-gold/40 shadow-2xs">
+                                <label for="custom-scent-1" class="block text-[10px] font-bold uppercase tracking-wider text-gold-dark mb-1">
+                                    Mùi Ly 01 · ${col1.name}
+                                </label>
+                                <select
+                                    id="custom-scent-1"
+                                    onchange="selectCustomComboScent(1, this.value)"
+                                    class="w-full text-xs font-bold text-navy bg-navy-tint/70 border border-navy/15 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-navy"
+                                >
+                                    ${buildScentOptionsHTML(cc.scent1Id)}
+                                </select>
+                            </div>
+
+                            <div class="p-2.5 rounded-xl bg-white border border-gold/40 shadow-2xs">
+                                <label for="custom-scent-2" class="block text-[10px] font-bold uppercase tracking-wider text-gold-dark mb-1">
+                                    Mùi Ly 02 · ${col2.name}
+                                </label>
+                                <select
+                                    id="custom-scent-2"
+                                    onchange="selectCustomComboScent(2, this.value)"
+                                    class="w-full text-xs font-bold text-navy bg-navy-tint/70 border border-navy/15 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-navy"
+                                >
+                                    ${buildScentOptionsHTML(cc.scent2Id)}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 10 Vessel Colors Picker -->
+                        <div class="mt-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                <div class="inline-flex rounded-full bg-navy-tint p-0.5 border border-navy/10 text-[11px] font-semibold">
+                                    <button
+                                        type="button"
+                                        onclick="setCustomComboColorSlot(1)"
+                                        class="px-2.5 py-1 rounded-full transition-all ${cc.activeSlot === 1 ? 'bg-navy text-gold-light shadow-sm' : 'text-navy/70 hover:text-navy'}"
+                                    >
+                                        Màu Ly 1
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="setCustomComboColorSlot(2)"
+                                        class="px-2.5 py-1 rounded-full transition-all ${cc.activeSlot === 2 ? 'bg-navy text-gold-light shadow-sm' : 'text-navy/70 hover:text-navy'}"
+                                    >
+                                        Màu Ly 2
+                                    </button>
+                                </div>
+                                <span class="text-xs font-semibold text-gold-dark">${activeColorObj.name}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${swatchesHTML}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price, Quantity & Add Custom Combo -->
+                    <div class="pt-3.5 border-t border-navy/10 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-navy/55">GIÁ COMBO TỰ MIX</span>
+                                <span class="font-sans tabular-nums text-[11px] line-through text-navy/40">998.000Đ</span>
+                            </div>
+                            <div class="font-sans tabular-nums tracking-tight text-xl font-bold text-navy">899.000Đ</div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="inline-flex items-center rounded-full border border-navy/20 bg-white p-0.5">
+                                <button type="button" onclick="changeCustomComboQty(-1)" class="w-7 h-7 rounded-full hover:bg-navy-tint font-bold text-navy transition-colors" aria-label="Giảm số lượng">−</button>
+                                <span class="w-7 text-center font-sans tabular-nums text-xs font-bold text-navy">${cc.qty}</span>
+                                <button type="button" onclick="changeCustomComboQty(1)" class="w-7 h-7 rounded-full hover:bg-navy-tint font-bold text-navy transition-colors" aria-label="Tăng số lượng">+</button>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="addCustomComboToCart()"
+                                class="px-4 py-2 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-xs shadow-md transition-all active:scale-95"
+                            >
+                                Thêm combo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateCustomComboCard() {
+            const cardEl = document.getElementById('custom-combo-card');
+            if (!cardEl) {
+                renderProducts();
+                return;
+            }
+            cardEl.innerHTML = buildCustomComboCardHTML();
+        }
+
+        function selectCustomComboScent(slot, scentId) {
+            const p = getProductById(scentId);
+            if (slot === 1) {
+                state.customCombo.scent1Id = scentId;
+                state.customCombo.color1 = p.defaultColor;
+            } else {
+                state.customCombo.scent2Id = scentId;
+                state.customCombo.color2 = p.defaultColor;
+            }
+            state.customCombo.activeSlot = slot;
+            state.customCombo.flameAnim = 'idle';
+            updateCustomComboCard();
+        }
+
+        function setCustomComboColorSlot(slot) {
+            state.customCombo.activeSlot = slot;
+            state.customCombo.flameAnim = 'idle';
+            updateCustomComboCard();
+        }
+
+        function selectCustomComboColor(colorId) {
+            if (state.customCombo.activeSlot === 1) state.customCombo.color1 = colorId;
+            else state.customCombo.color2 = colorId;
+            state.customCombo.flameAnim = 'idle';
+            updateCustomComboCard();
+        }
+
+        function toggleCustomComboFlame() {
+            state.customCombo.lit = !state.customCombo.lit;
+            state.customCombo.flameAnim = state.customCombo.lit ? 'igniting' : 'extinguishing';
+            updateCustomComboCard();
+        }
+
+        function changeCustomComboQty(delta) {
+            state.customCombo.qty = Math.max(1, Math.min(20, state.customCombo.qty + delta));
+            updateCustomComboCard();
+        }
+
+        function addCustomComboToCart() {
+            const cc = state.customCombo;
+            const p1 = getProductById(cc.scent1Id);
+            const p2 = getProductById(cc.scent2Id);
+            const existing = state.cart.find(
+                (item) =>
+                    item.type === 'custom-combo' &&
+                    item.scent1Id === cc.scent1Id &&
+                    item.scent2Id === cc.scent2Id &&
+                    item.color1 === cc.color1 &&
+                    item.color2 === cc.color2
+            );
+            if (existing) {
+                existing.qty += cc.qty;
+            } else {
+                state.cart.push({
+                    type: 'custom-combo',
+                    scent1Id: cc.scent1Id,
+                    scent2Id: cc.scent2Id,
+                    color1: cc.color1,
+                    color2: cc.color2,
+                    price: 899000,
+                    qty: cc.qty
+                });
+            }
+            updateCartUI();
+            showToast(`Đã thêm ${cc.qty}x Combo Tự Mix (${p1.name} + ${p2.name}) vào giỏ`);
+        }
+
+        function buildComboCardHTML(combo) {
+            const cs = getComboState(combo.id);
+            const p1 = getProductById(combo.scent1Id);
+            const p2 = getProductById(combo.scent2Id);
+            const col1 = getVesselColor(cs.color1);
+            const col2 = getVesselColor(cs.color2);
+            const activeColorId = cs.activeSlot === 1 ? cs.color1 : cs.color2;
+            const activeColorObj = cs.activeSlot === 1 ? col1 : col2;
+
+            const swatchesHTML = VESSEL_COLORS.map((c) => {
+                const active = c.id === activeColorId;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectComboColor('${combo.id}', '${c.id}')"
+                        title="${c.name}"
+                        aria-label="Chọn màu ${c.name} cho ly ${cs.activeSlot} trong ${combo.name}"
+                        style="background-color: ${c.hex};"
+                        class="w-6 h-6 rounded-full transition-all ${
+                            active
+                                ? 'ring-2 ring-gold ring-offset-2 scale-110 shadow-md'
+                                : 'border border-navy/25 hover:scale-105'
+                        }"
+                    ></button>
+                `;
+            }).join('');
+
+            return `
+                <!-- Top Visual Duo Jar Stage (2 Candles Side-by-Side) -->
+                <div class="relative bg-gradient-to-b from-navy-dark to-navy px-4 pt-6 pb-5 flex flex-col items-center justify-center text-white overflow-hidden">
+                    <div class="pointer-events-none absolute inset-4 rounded-full ${cs.lit ? 'bg-amber-300/25' : 'bg-white/5'} blur-2xl transition-all duration-500"></div>
+
+                    <!-- Top Badges Row -->
+                    <div class="relative z-20 w-full flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold text-gold-light text-[11px] font-bold shadow-md backdrop-blur-xs">
+                            ${combo.badge}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-gold text-navy text-[10px] font-bold uppercase tracking-wide shadow-md">
+                            Combo 2 Ly
+                        </span>
+                    </div>
+
+                    <!-- Duo Candle Showcase -->
+                    <div
+                        onclick="toggleComboFlame('${combo.id}')"
+                        role="button"
+                        tabindex="0"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleComboFlame('${combo.id}');}"
+                        aria-label="Thắp thử ${combo.name}"
+                        class="relative z-10 w-full flex items-end justify-center gap-1 sm:gap-2 py-1 cursor-pointer select-none group"
+                    >
+                        <div class="w-[140px] xl:w-[156px] -mr-2 transition-transform duration-300 group-hover:-translate-y-1">
+                            ${createCandleVesselSVG(p1, cs.color1, cs.lit, 'combo1_' + combo.id, cs.flameAnim)}
+                        </div>
+                        <div class="w-[140px] xl:w-[156px] -ml-2 transition-transform duration-300 group-hover:-translate-y-1">
+                            ${createCandleVesselSVG(p2, cs.color2, cs.lit, 'combo2_' + combo.id, cs.flameAnim)}
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="toggleComboFlame('${combo.id}')"
+                        class="relative z-10 mt-2 px-4 py-2 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-xs shadow-md transition-all active:scale-95"
+                    >
+                        ${cs.lit ? '🔥 Đang thắp 2 nến · Bấm để tắt' : '✨ Bấm thắp thử combo 2 nến'}
+                    </button>
+                </div>
+
+                <!-- Bottom Full Details & Direct Controls -->
+                <div class="p-5 flex-1 flex flex-col justify-between gap-4 bg-white">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy">${combo.name}</h3>
+                        <p class="mt-1.5 text-xs sm:text-sm text-navy/75 leading-relaxed">${combo.desc}</p>
+
+                        <!-- Included 2 Scents Breakdown -->
+                        <div class="mt-3.5 grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="p-2.5 rounded-xl bg-navy-tint border border-navy/10">
+                                <div class="text-[9px] font-bold uppercase tracking-wider text-gold-dark">LY 01 · ${p1.tabSub}</div>
+                                <div class="font-serif text-sm font-bold text-navy mt-0.5">${p1.name}</div>
+                                <div class="text-[10px] text-navy/65 mt-0.5 truncate">Màu: ${col1.name}</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-navy-tint border border-navy/10">
+                                <div class="text-[9px] font-bold uppercase tracking-wider text-gold-dark">LY 02 · ${p2.tabSub}</div>
+                                <div class="font-serif text-sm font-bold text-navy mt-0.5">${p2.name}</div>
+                                <div class="text-[10px] text-navy/65 mt-0.5 truncate">Màu: ${col2.name}</div>
+                            </div>
+                        </div>
+
+                        <!-- 10 Vessel Colors Picker (Switch between Ly 1 & Ly 2) -->
+                        <div class="mt-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                <div class="inline-flex rounded-full bg-navy-tint p-0.5 border border-navy/10 text-[11px] font-semibold">
+                                    <button
+                                        type="button"
+                                        onclick="setComboColorSlot('${combo.id}', 1)"
+                                        class="px-2.5 py-1 rounded-full transition-all ${cs.activeSlot === 1 ? 'bg-navy text-gold-light shadow-sm' : 'text-navy/70 hover:text-navy'}"
+                                    >
+                                        Màu Ly 1
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="setComboColorSlot('${combo.id}', 2)"
+                                        class="px-2.5 py-1 rounded-full transition-all ${cs.activeSlot === 2 ? 'bg-navy text-gold-light shadow-sm' : 'text-navy/70 hover:text-navy'}"
+                                    >
+                                        Màu Ly 2
+                                    </button>
+                                </div>
+                                <span class="text-xs font-semibold text-gold-dark">${activeColorObj.name}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${swatchesHTML}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price, Quantity & Add Combo to Cart -->
+                    <div class="pt-3.5 border-t border-navy/10 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-navy/55">GIÁ COMBO ĐÔI</span>
+                                <span class="font-sans tabular-nums text-[11px] line-through text-navy/40">${formatVND(combo.originalPrice)}</span>
+                            </div>
+                            <div class="font-sans tabular-nums tracking-tight text-xl font-bold text-navy">${formatVND(combo.price)}</div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="inline-flex items-center rounded-full border border-navy/20 p-0.5">
+                                <button type="button" onclick="changeComboQty('${combo.id}', -1)" class="w-7 h-7 rounded-full hover:bg-navy-tint font-bold text-navy transition-colors" aria-label="Giảm số lượng">−</button>
+                                <span class="w-7 text-center font-sans tabular-nums text-xs font-bold text-navy">${cs.qty}</span>
+                                <button type="button" onclick="changeComboQty('${combo.id}', 1)" class="w-7 h-7 rounded-full hover:bg-navy-tint font-bold text-navy transition-colors" aria-label="Tăng số lượng">+</button>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="addComboToCart('${combo.id}')"
+                                class="px-4 py-2 rounded-full bg-navy hover:bg-navy-light text-gold-light font-bold text-xs shadow-md transition-all active:scale-95"
+                            >
+                                Thêm combo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setComboFilter(filterKey) {
+            state.comboFilter = filterKey;
+            document.querySelectorAll('.combo-filter-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-combo-filter') === filterKey;
+                btn.className = isActive
+                    ? 'combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy text-gold-light border border-navy transition-all'
+                    : 'combo-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-navy-tint text-navy hover:bg-navy/10 border border-transparent transition-all';
+            });
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+
+            const query = state.searchQuery.trim().toLowerCase();
+            const showCustomCard = (state.comboFilter === 'all' || state.comboFilter === 'custom') && !query;
+
+            const filtered = state.comboFilter === 'custom'
+                ? []
+                : COMBOS.filter((combo) => {
+                    const p1 = getProductById(combo.scent1Id);
+                    const p2 = getProductById(combo.scent2Id);
+                    const matchFilter =
+                        state.comboFilter === 'all' ||
+                        combo.collectionTag === state.comboFilter ||
+                        p1.collection === state.comboFilter ||
+                        p2.collection === state.comboFilter;
+                    if (!matchFilter) return false;
+                    if (!query) return true;
+                    return (
+                        combo.name.toLowerCase().includes(query) ||
+                        combo.desc.toLowerCase().includes(query) ||
+                        combo.badge.toLowerCase().includes(query) ||
+                        p1.name.toLowerCase().includes(query) ||
+                        p2.name.toLowerCase().includes(query)
+                    );
+                });
+
+            if (!showCustomCard && filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="w-full text-center py-12 rounded-3xl bg-navy-tint text-navy/70">
+                        <p class="text-base font-semibold">Không tìm thấy combo nến đôi phù hợp.</p>
+                        <button type="button" onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-full bg-navy text-gold-light text-xs font-semibold">Xem tất cả combo</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const customCardHTML = showCustomCard ? `
+                <article
+                    id="custom-combo-card"
+                    class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-3xl bg-white border-2 border-gold shadow-md hover:shadow-xl transition-all overflow-hidden flex flex-col"
+                >
+                    ${buildCustomComboCardHTML()}
+                </article>
+            ` : '';
+
+            const presetCardsHTML = filtered.map((combo) => `
+                <article
+                    id="combo-card-${combo.id}"
+                    class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-3xl bg-white border border-navy/15 shadow-sm hover:shadow-xl hover:border-gold/50 transition-all overflow-hidden flex flex-col"
+                >
+                    ${buildComboCardHTML(combo)}
+                </article>
+            `).join('');
+
+            grid.innerHTML = customCardHTML + presetCardsHTML;
+        }
+
+        function updateSingleComboCard(comboId) {
+            const combo = COMBOS.find((c) => c.id === comboId);
+            const cardEl = document.getElementById('combo-card-' + comboId);
+            if (!combo || !cardEl) {
+                renderProducts();
+                return;
+            }
+            cardEl.innerHTML = buildComboCardHTML(combo);
+        }
+
+        function setComboColorSlot(comboId, slot) {
+            const cs = getComboState(comboId);
+            cs.activeSlot = slot;
+            cs.flameAnim = 'idle';
+            updateSingleComboCard(comboId);
+        }
+
+        function selectComboColor(comboId, colorId) {
+            const cs = getComboState(comboId);
+            if (cs.activeSlot === 1) cs.color1 = colorId;
+            else cs.color2 = colorId;
+            cs.flameAnim = 'idle';
+            updateSingleComboCard(comboId);
+        }
+
+        function toggleComboFlame(comboId) {
+            const cs = getComboState(comboId);
+            cs.lit = !cs.lit;
+            cs.flameAnim = cs.lit ? 'igniting' : 'extinguishing';
+            updateSingleComboCard(comboId);
+        }
+
+        function changeComboQty(comboId, delta) {
+            const cs = getComboState(comboId);
+            cs.qty = Math.max(1, Math.min(20, cs.qty + delta));
+            updateSingleComboCard(comboId);
+        }
+
+        function addComboToCart(comboId) {
+            const combo = COMBOS.find((c) => c.id === comboId);
+            if (!combo) return;
+            const cs = getComboState(comboId);
+            const existing = state.cart.find(
+                (item) =>
+                    item.type === 'combo' &&
+                    item.comboId === comboId &&
+                    item.color1 === cs.color1 &&
+                    item.color2 === cs.color2
+            );
+            if (existing) {
+                existing.qty += cs.qty;
+            } else {
+                state.cart.push({
+                    type: 'combo',
+                    comboId,
+                    color1: cs.color1,
+                    color2: cs.color2,
+                    qty: cs.qty
+                });
+            }
+            updateCartUI();
+            showToast(`Đã thêm ${cs.qty}x ${combo.name} vào giỏ`);
+        }
+
+        function resetFilters() {
+            state.searchQuery = '';
+            const d = document.getElementById('search-input');
+            const m = document.getElementById('mobile-search-input');
+            if (d) d.value = '';
+            if (m) m.value = '';
+            setComboFilter('all');
+        }
+
+        // ==================== CART & CHECKOUT ====================
+        function addToCart(productId, colorId, qty) {
+            const product = PRODUCTS.find((p) => p.id === productId);
+            if (!product) return;
+
+            const existing = state.cart.find((item) => item.type !== 'combo' && item.productId === productId && item.colorId === colorId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                state.cart.push({ type: 'single', productId, colorId, qty });
+            }
+
+            updateCartUI();
+            const col = getVesselColor(colorId);
+            showToast(`Đã thêm ${qty}x ${product.name} (${col.name}) vào giỏ`);
+        }
+
+        function updateCartItemQty(index, delta) {
+            const item = state.cart[index];
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) state.cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function getCartTotal() {
+            return state.cart.reduce((sum, item) => {
+                if (item.type === 'custom-combo') {
+                    return sum + (item.price || 899000) * item.qty;
+                }
+                if (item.type === 'combo') {
+                    const combo = COMBOS.find((c) => c.id === item.comboId);
+                    return sum + (combo ? combo.price * item.qty : 0);
+                }
+                const p = PRODUCTS.find((x) => x.id === item.productId);
+                return sum + (p ? p.price * item.qty : 0);
+            }, 0);
+        }
+
+        function updateCartUI() {
+            const totalItems = state.cart.reduce((s, item) => s + item.qty, 0);
+            const totalPrice = getCartTotal();
+
+            const badge = document.getElementById('cart-badge');
+            if (badge) badge.textContent = String(totalItems);
+
+            const totalEl = document.getElementById('cart-total');
+            if (totalEl) totalEl.textContent = formatVND(totalPrice);
+
+            const container = document.getElementById('cart-items-container');
+            if (!container) return;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-14 text-navy/60">
+                        <div class="text-4xl mb-3">🕯️</div>
+                        <p class="font-semibold text-navy">Giỏ hàng đang trống</p>
+                        <p class="text-xs mt-1 max-w-xs">Hãy chọn cho mình một mùi hương hoặc combo nến đôi DearC yêu thích nhé!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.cart.map((item, idx) => {
+                if (item.type === 'custom-combo') {
+                    const p1 = getProductById(item.scent1Id);
+                    const p2 = getProductById(item.scent2Id);
+                    const c1 = getVesselColor(item.color1);
+                    const c2 = getVesselColor(item.color2);
+                    const unitPrice = item.price || 899000;
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-navy-tint border border-gold/60 flex items-center gap-3">
+                            <div class="w-16 h-16 rounded-xl bg-navy flex items-end justify-center p-1 shrink-0 overflow-hidden">
+                                <div class="w-8 -mr-1">${createCandleVesselSVG(p1, item.color1, false, 'cartcc1_' + idx, 'idle')}</div>
+                                <div class="w-8 -ml-1">${createCandleVesselSVG(p2, item.color2, false, 'cartcc2_' + idx, 'idle')}</div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-serif font-bold text-sm text-navy truncate">Combo Tự Mix (2 Ly)</div>
+                                <div class="text-[10px] text-navy/70 truncate">${p1.name} (${c1.name})</div>
+                                <div class="text-[10px] text-navy/70 truncate">${p2.name} (${c2.name})</div>
+                                <div class="mt-1 font-sans tabular-nums text-xs font-bold text-navy">${formatVND(unitPrice * item.qty)}</div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1.5">
+                                <button type="button" onclick="removeCartItem(${idx})" class="text-[11px] text-navy/45 hover:text-red-600">Xóa</button>
+                                <div class="inline-flex items-center rounded-full bg-white border border-navy/15 px-1">
+                                    <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="w-6 h-6 text-xs font-bold text-navy">−</button>
+                                    <span class="w-6 text-center font-sans tabular-nums text-xs font-bold text-navy">${item.qty}</span>
+                                    <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="w-6 h-6 text-xs font-bold text-navy">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const p = PRODUCTS.find((x) => x.id === item.productId);
+                const col = getVesselColor(item.colorId);
+                if (!p) return '';
+                return `
+                    <div class="p-3.5 rounded-2xl bg-navy-tint border border-navy/10 flex items-center gap-3">
+                        <div class="w-16 h-16 rounded-xl bg-navy flex items-center justify-center p-1 shrink-0">
+                            <div class="w-11">${createCandleVesselSVG(p, item.colorId, false, 'cart_' + idx, 'idle')}</div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-serif font-bold text-sm text-navy truncate">${p.name}</div>
+                            <div class="text-[11px] text-navy/65 truncate">Hũ ${col.name} · 1 bấc cotton</div>
+                            <div class="mt-1 font-sans tabular-nums text-xs font-bold text-navy">${formatVND(p.price * item.qty)}</div>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5">
+                            <button type="button" onclick="removeCartItem(${idx})" class="text-[11px] text-navy/45 hover:text-red-600">Xóa</button>
+                            <div class="inline-flex items-center rounded-full bg-white border border-navy/15 px-1">
+                                <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="w-6 h-6 text-xs font-bold text-navy">−</button>
+                                <span class="w-6 text-center font-sans tabular-nums text-xs font-bold text-navy">${item.qty}</span>
+                                <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="w-6 h-6 text-xs font-bold text-navy">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCart() {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (overlay) overlay.classList.remove('hidden');
+            if (drawer) drawer.classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (overlay) overlay.classList.add('hidden');
+            if (drawer) drawer.classList.add('translate-x-full');
+        }
+
+        function openCheckout() {
+            if (state.cart.length === 0) {
+                showToast('Bạn hãy chọn ít nhất 1 hũ nến trước khi đặt hàng nhé!');
+                return;
+            }
+            closeCart();
+            const totalEl = document.getElementById('checkout-total');
+            if (totalEl) totalEl.textContent = formatVND(getCartTotal());
+
+            const modal = document.getElementById('checkout-modal');
+            if (modal) modal.classList.remove('hidden');
+            renderTechcombankVietQR();
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function submitCheckout(event) {
+            event.preventDefault();
+            const form = document.getElementById('checkout-form');
+            if (form && !form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            closeCheckout();
+            state.cart = [];
+            updateCartUI();
+            if (form) form.reset();
+            showToast('Đặt hàng thành công! Cảm ơn bạn đã tin chọn DearC Candle.');
+        }
+
+        // ==================== UI UTILITIES ====================
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        function toggleMobileMenu(forceState) {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu) return;
+            if (typeof forceState === 'boolean') {
+                menu.classList.toggle('hidden', !forceState);
+            } else {
+                menu.classList.toggle('hidden');
+            }
+        }
+
+        function initScrollReveal() {
+            const elements = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                elements.forEach((el) => el.classList.add('is-visible'));
+                return;
+            }
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+            elements.forEach((el) => observer.observe(el));
+        }
+
+        // ==================== RENDER REAL SCANNABLE TECHCOMBANK VIETQR (0796227688) ====================
+        function computeCrc16Ccitt(str) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < str.length; i++) {
+                crc ^= str.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+                    crc &= 0xFFFF;
+                }
+            }
+            return crc.toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        function buildVietQrPayload(bin, accountNo) {
+            const f = (id, val) => id + String(val.length).padStart(2, '0') + val;
+            const bankInfo = f('00', bin) + f('01', accountNo);
+            const consumerAcc = f('00', 'A000000727') + f('01', bankInfo) + f('02', 'QRIBFTTA');
+            const raw = f('00', '01') + f('01', '11') + f('38', consumerAcc) + f('53', '704') + f('58', 'VN') + '6304';
+            return raw + computeCrc16Ccitt(raw);
+        }
+
+        function encodeQrVersion3L(text) {
+            // QR Version 3-M (29x29, 44 data codewords + 26 EC codewords, allows center logo overlay)
+            const size = 29;
+            const bytes = Array.from(new TextEncoder().encode(text));
+            const bits = [];
+            const pushBits = (val, len) => {
+                for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+            };
+            pushBits(0b0100, 4);
+            pushBits(bytes.length, 8);
+            bytes.forEach((b) => pushBits(b, 8));
+            pushBits(0, Math.min(4, 44 * 8 - bits.length));
+            while (bits.length % 8 !== 0) bits.push(0);
+
+            const data = [];
+            for (let i = 0; i < bits.length; i += 8) {
+                let b = 0;
+                for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+                data.push(b);
+            }
+            const pads = [0xEC, 0x11];
+            let pIdx = 0;
+            while (data.length < 44) {
+                data.push(pads[pIdx % 2]);
+                pIdx++;
+            }
+
+            // GF(256) Reed-Solomon 26 EC codewords (Level M)
+            const exp = new Uint8Array(512);
+            const log = new Uint8Array(256);
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                exp[i] = x;
+                log[x] = i;
+                x <<= 1;
+                if (x & 0x100) x ^= 0x11D;
+            }
+            for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+            const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : exp[log[a] + log[b]];
+
+            let gen = [1];
+            for (let i = 0; i < 26; i++) {
+                const next = new Array(gen.length + 1).fill(0);
+                for (let j = 0; j < gen.length; j++) {
+                    next[j] ^= gen[j];
+                    next[j + 1] ^= gfMul(gen[j], exp[i]);
+                }
+                gen = next;
+            }
+            const ec = new Array(26).fill(0);
+            for (let i = 0; i < data.length; i++) {
+                const factor = data[i] ^ ec[0];
+                ec.shift();
+                ec.push(0);
+                for (let j = 0; j < 26; j++) ec[j] ^= gfMul(gen[j + 1], factor);
+            }
+            const codewords = data.concat(ec);
+            const allBits = [];
+            codewords.forEach((cw) => {
+                for (let i = 7; i >= 0; i--) allBits.push((cw >>> i) & 1);
+            });
+            while (allBits.length < 567) allBits.push(0);
+
+            const mod = Array.from({ length: size }, () => Array(size).fill(0));
+            const isFunc = Array.from({ length: size }, () => Array(size).fill(false));
+            const setFunc = (r, c, v) => {
+                if (r >= 0 && r < size && c >= 0 && c < size) {
+                    mod[r][c] = v ? 1 : 0;
+                    isFunc[r][c] = true;
+                }
+            };
+
+            const drawFinder = (r0, c0) => {
+                for (let dr = -1; dr <= 7; dr++) {
+                    for (let dc = -1; dc <= 7; dc++) {
+                        const inOut = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                        const onB = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                        const inC = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                        setFunc(r0 + dr, c0 + dc, inOut && (onB || inC));
+                    }
+                }
+            };
+            drawFinder(0, 0);
+            drawFinder(0, size - 7);
+            drawFinder(size - 7, 0);
+
+            for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                    setFunc(22 + dr, 22 + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+                }
+            }
+            for (let i = 8; i < size - 8; i++) {
+                setFunc(6, i, i % 2 === 0);
+                setFunc(i, 6, i % 2 === 0);
+            }
+            setFunc(size - 8, 8, true);
+            for (let i = 0; i < 9; i++) {
+                if (i !== 6) {
+                    setFunc(8, i, false);
+                    setFunc(i, 8, false);
+                }
+            }
+            for (let i = 0; i < 8; i++) {
+                setFunc(8, size - 1 - i, false);
+                if (i < 7) setFunc(size - 1 - i, 8, false);
+            }
+
+            // Place data bits zig-zag
+            let bitIdx = 0;
+            let upward = true;
+            for (let col = size - 1; col >= 1; col -= 2) {
+                if (col === 6) col--;
+                for (let step = 0; step < size; step++) {
+                    const row = upward ? (size - 1 - step) : step;
+                    for (let dx = 0; dx < 2; dx++) {
+                        const c = col - dx;
+                        if (!isFunc[row][c]) {
+                            mod[row][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                        }
+                    }
+                }
+                upward = !upward;
+            }
+
+            // Evaluate best mask (0..7)
+            let bestMask = 0;
+            let bestPenalty = Infinity;
+            const maskFn = [
+                (r, c) => (r + c) % 2 === 0,
+                (r, c) => r % 2 === 0,
+                (r, c) => c % 3 === 0,
+                (r, c) => (r + c) % 3 === 0,
+                (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+                (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+                (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+                (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+            ];
+
+            for (let m = 0; m < 8; m++) {
+                const test = mod.map((row, r) => row.map((v, c) => (!isFunc[r][c] && maskFn[m](r, c)) ? (v ^ 1) : v));
+                let pen = 0;
+                for (let r = 0; r < size; r++) {
+                    let run = 1;
+                    for (let c = 1; c < size; c++) {
+                        if (test[r][c] === test[r][c - 1]) {
+                            run++;
+                            if (run === 5) pen += 3;
+                            else if (run > 5) pen += 1;
+                        } else run = 1;
+                    }
+                }
+                for (let c = 0; c < size; c++) {
+                    let run = 1;
+                    for (let r = 1; r < size; r++) {
+                        if (test[r][c] === test[r - 1][c]) {
+                            run++;
+                            if (run === 5) pen += 3;
+                            else if (run > 5) pen += 1;
+                        } else run = 1;
+                    }
+                }
+                if (pen < bestPenalty) {
+                    bestPenalty = pen;
+                    bestMask = m;
+                }
+            }
+
+            const finalGrid = mod.map((row, r) => row.map((v, c) => (!isFunc[r][c] && maskFn[bestMask](r, c)) ? (v ^ 1) : v));
+
+            // Write 15-bit format info for Level M (00) + bestMask
+            let fmt = (0b00 << 3) | bestMask;
+            let rem = fmt << 10;
+            for (let i = 4; i >= 0; i--) {
+                if ((rem >>> (i + 10)) & 1) rem ^= (0x537 << i);
+            }
+            const fmtBits = ((fmt << 10) | rem) ^ 0x5412;
+            const getFmt = (i) => (fmtBits >>> i) & 1;
+
+            const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+            const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+            for (let i = 0; i < 15; i++) {
+                const bit = getFmt(i);
+                finalGrid[coords1[i][0]][coords1[i][1]] = bit;
+                finalGrid[coords2[i][0]][coords2[i][1]] = bit;
+            }
+            return finalGrid;
+        }
+
+        function handleQrImageUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                try {
+                    localStorage.setItem('dearc_custom_qr_v2', dataUrl);
+                } catch (err) {}
+                renderTechcombankVietQR();
+                showToast('Đã cập nhật ảnh mã QR thanh toán mới!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderTechcombankVietQR() {
+            let savedQr = STATIC_QR_IMAGE_URL;
+            if (!savedQr) {
+                try {
+                    savedQr = localStorage.getItem('dearc_custom_qr_v2') || '';
+                } catch (err) {}
+            }
+            const customImg = document.getElementById('qr-custom-img');
+            const vectorWrap = document.getElementById('qr-vector-wrap');
+            if (savedQr && customImg && vectorWrap) {
+                customImg.src = savedQr;
+                customImg.classList.remove('hidden');
+                vectorWrap.classList.add('hidden');
+                return;
+            }
+
+            if (customImg) customImg.classList.add('hidden');
+            if (vectorWrap) vectorWrap.classList.remove('hidden');
+
+            const canvas = document.getElementById('tcb-vietqr-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const payload = buildVietQrPayload('970407', '0909220064');
+            const grid = encodeQrVersion3L(payload);
+            const size = grid.length;
+            const cell = canvas.width / size;
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (grid[r][c]) {
+                        ctx.fillRect(Math.round(c * cell), Math.round(r * cell), Math.ceil(cell), Math.ceil(cell));
+                    }
+                }
+            }
+        }
+
+        // ==================== RELIABLE INITIALIZATION ====================
+        let appInitialized = false;
+        function initApp() {
+            if (appInitialized) return;
+            appInitialized = true;
+            try {
+                renderHubControls();
+                renderHubStage(false, 0);
+                renderProducts();
+                updateCartUI();
+                renderTechcombankVietQR();
+                initScrollReveal();
+
+                const desktopSearch = document.getElementById('search-input');
+                const mobileSearch = document.getElementById('mobile-search-input');
+
+                if (desktopSearch) {
+                    desktopSearch.addEventListener('input', (e) => {
+                        state.searchQuery = e.target.value;
+                        if (mobileSearch) mobileSearch.value = e.target.value;
+                        renderProducts();
+                    });
+                }
+
+                if (mobileSearch) {
+                    mobileSearch.addEventListener('input', (e) => {
+                        state.searchQuery = e.target.value;
+                        if (desktopSearch) desktopSearch.value = e.target.value;
+                        renderProducts();
+                    });
+                }
+            } catch (err) {
+                console.error('DearC initialization error:', err);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>
