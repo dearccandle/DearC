@@ -406,11 +406,13 @@
 
             <!-- Unified Interactive Scent Hub Card -->
             <div class="relative w-full rounded-3xl bg-gradient-to-br from-navy-dark via-navy to-[#233063] text-white border border-gold/25 shadow-2xl p-5 sm:p-7 lg:p-10 xl:p-12 overflow-hidden">
+                <!-- Subtle Ambient Light Accents Inside Hub -->
                 <div class="pointer-events-none absolute -top-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-gold/10 blur-3xl"></div>
                 <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl"></div>
 
-                <!-- Integrated 5 Collection Selector + 5 Scent Selector Bar -->
+                <!-- Integrated 5 Collection Selector + 5 Scent Selector Bar Inside Hub -->
                 <div class="relative z-10 mb-7 pb-7 border-b border-white/15 space-y-4">
+                    <!-- Row 1: 5 Scent Collections -->
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <span class="text-xs font-bold uppercase tracking-wider text-gold-light flex items-center gap-1.5 shrink-0">
                             <span>✦</span>
@@ -419,6 +421,7 @@
                         <div id="hub-collection-tabs" class="flex flex-wrap items-center gap-2"></div>
                     </div>
 
+                    <!-- Row 2: 5 Numbered Pastel Scent Cards (01 - 05) for Selected Collection -->
                     <div id="hub-scent-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-2.5 rounded-2xl bg-navy-dark/70 border border-white/15"></div>
                 </div>
 
@@ -690,6 +693,7 @@
                         <li>📍 S10.05 Vinhome Grand Park, Quận 9, TP. HCM</li>
                         <li>📞 Hotline: <a href="tel:0909220064" class="hover:text-gold-light transition-colors">0909220064</a> - <a href="tel:0796227688" class="hover:text-gold-light transition-colors">0796227688</a></li>
                         <li>✉️ Email: <a href="mailto:dearc.business@gmail.com" class="hover:text-gold-light transition-colors">dearc.business@gmail.com</a></li>
+                        <li>📘 Facebook: <a href="https://www.facebook.com/dearccandle/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-light transition-colors">https://www.facebook.com/dearccandle/</a></li>
                         <li>🕒 09:00 – 17:30 mỗi ngày</li>
                     </ul>
                 </div>
@@ -729,10 +733,10 @@
         </div>
     </aside>
 
-    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <!-- ==================== CHECKOUT MODAL (NO QR CODE) ==================== -->
     <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/75 backdrop-blur-sm">
         <div class="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-gold/30 max-h-[92vh] overflow-y-auto">
-            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-navy-tint hover:bg-navy hover:text-gold-light font-bold transition-colors">✕</button>
+            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-navy-tint hover:bg-navy hover:text-gold-light font-bold transition-colors" aria-label="Đóng cửa sổ đặt hàng">✕</button>
 
             <!-- Bước 1: Form điền thông tin đặt hàng -->
             <div id="checkout-form-view">
@@ -801,17 +805,17 @@
                     <p class="mt-2 text-sm text-navy/75 leading-relaxed">
                         Sẽ có nhân viên liên hệ bạn sớm nhất để xác nhận đơn hàng.
                     </p>
-                    <p class="mt-3 text-xs sm:text-sm text-navy/80">
-                        Liên hệ khi cần hỗ trợ:
+                    <div class="mt-3 text-xs sm:text-sm text-navy/80">
+                        <span class="block">Liên hệ khi cần hỗ trợ:</span>
                         <a
                             href="https://www.facebook.com/dearccandle/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="font-semibold text-gold-dark underline hover:text-navy transition-colors break-all"
+                            class="block mt-1 font-semibold text-gold-dark underline hover:text-navy transition-colors break-all"
                         >
                             https://www.facebook.com/dearccandle/
                         </a>
-                    </p>
+                    </div>
                 </div>
                 <button
                     type="button"
@@ -2071,7 +2075,7 @@
                     const c1 = getVesselColor(item.color1);
                     const c2 = getVesselColor(item.color2);
                     return `
-                        <div class="p-3.5 rounded-2xl bg-navy-tint border border-navy/10 flex items-center gap-3">
+                        <div class="p-3.5 rounded-2xl bg-navy-tint border border-navy/15 flex items-center gap-3">
                             <div class="w-16 h-16 rounded-xl bg-navy flex items-end justify-center p-1 shrink-0 overflow-hidden">
                                 <div class="w-8 -mr-1">${createCandleVesselSVG(p1, item.color1, false, 'cartcb1_' + idx, 'idle')}</div>
                                 <div class="w-8 -ml-1">${createCandleVesselSVG(p2, item.color2, false, 'cartcb2_' + idx, 'idle')}</div>
@@ -2188,24 +2192,34 @@
                 return `${idx + 1}. [Nến lẻ x${item.qty}] ${p.name} (Màu ${col.name}) - ${formatVND(p.price * item.qty)}`;
             }).join('\n');
 
-            // Gửi đơn hàng ngầm về email (không bắt khách chờ)
-            fetch('https://formsubmit.co/ajax/dearc.business@gmail.com', {
-                method: 'POST',
-                keepalive: true,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    _subject: `🕯️ Đơn hàng DearC mới từ ${customerName} (${customerPhone})`,
-                    _template: 'table',
-                    'Họ và tên': customerName,
-                    'Số điện thoại': customerPhone,
-                    'Địa chỉ giao hàng': customerAddress,
-                    'Chi tiết đơn hàng': orderDetails,
-                    'Tổng thanh toán': totalText
-                })
-            }).catch((error) => console.error('Lỗi gửi đơn hàng ngầm:', error));
+            // Bỏ qua gọi API ra ngoài nếu đang chạy trong khung Preview sandbox (blob/file) để tránh lỗi Failed to fetch
+            const isPreviewSandbox =
+                window.location.protocol === 'blob:' ||
+                window.location.protocol === 'file:' ||
+                window.location.hostname.endsWith('usercontent.goog');
+
+            if (!isPreviewSandbox) {
+                // Gửi đơn hàng ngầm về email khi chạy trên web thật (GitHub Pages / tên miền riêng)
+                fetch('https://formsubmit.co/ajax/dearc.business@gmail.com', {
+                    method: 'POST',
+                    keepalive: true,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `🕯️ Đơn hàng DearC mới từ ${customerName} (${customerPhone})`,
+                        _template: 'table',
+                        'Họ và tên': customerName,
+                        'Số điện thoại': customerPhone,
+                        'Địa chỉ giao hàng': customerAddress,
+                        'Chi tiết đơn hàng': orderDetails,
+                        'Tổng thanh toán': totalText
+                    })
+                }).catch(() => {
+                    // Bỏ qua lỗi mạng ngầm để không làm gián đoạn trải nghiệm đặt hàng
+                });
+            }
 
             // Xóa giỏ hàng & hiện thông báo cảm ơn ngay lập tức
             state.cart = [];
